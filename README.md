@@ -22,5 +22,5 @@ If something is typed wrong, the publish stops and the version already online st
 
 ## For web developers
 
-- [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md): structure, build, hosting, security and testing
+- [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md): who hosts the site, protocols, code, build, security and testing
 - [CHANGELOG.md](CHANGELOG.md): what changed, why and how

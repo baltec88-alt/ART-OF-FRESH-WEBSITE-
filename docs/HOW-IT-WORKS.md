@@ -12,6 +12,45 @@ settings.csv ─┼─ build.py ─► public/index.html + public/_headers ─�
 template.html ┘
 ```
 
+## Who hosts what
+
+| Part | Provider | Notes |
+| --- | --- | --- |
+| Website hosting | **Cloudflare**, Workers static assets | Project `art-of-fresh`. Served from Cloudflare's global network, so there is no origin server to maintain |
+| Domain registrar | **Cloudflare Registrar** | artoffreshph.com, registered 23 December 2026 for one year |
+| DNS | **Cloudflare DNS** | Apex and `www` both point to the Worker |
+| Security certificate | **Cloudflare** | Issued and renewed automatically |
+| Code and version history | **GitHub** | This repository, branch `main` |
+| Build and deploy | **Cloudflare Workers Builds** | Its GitHub access is limited to this repository |
+| Orders and payment | **Instagram and Shopee** | Outside this site. No order, payment or customer data passes through it |
+
+The shop owner holds the Cloudflare and GitHub accounts. Ask them for access. Logins are never stored here.
+
+## Protocols
+
+| Layer | In use |
+| --- | --- |
+| Web | HTTPS over HTTP/3 (QUIC), confirmed in Chrome on 24 December 2026. Browsers without HTTP/3 fall back to an earlier version |
+| Encryption | TLS, with TLS 1.3 enabled |
+| HTTPS enforcement | HSTS response header, 180 days |
+| Compression | Automatic at Cloudflare (Zstandard seen in Chrome) |
+| Deploys | Git over HTTPS to GitHub, then Wrangler to Cloudflare |
+
+The HTTP to HTTPS redirect and the minimum TLS version are domain settings in the Cloudflare dashboard, under SSL/TLS, Edge Certificates. They are not controlled from this repository.
+
+## Code
+
+| Language | Where | Used for |
+| --- | --- | --- |
+| HTML5 | `template.html`, `public/404.html` | Page structure |
+| CSS3 | `<style>` in `template.html` | Layout and look. No Tailwind, Bootstrap or preprocessor |
+| JavaScript | `<script>` in `template.html` | Three small jobs, listed under Front end. No React, jQuery or npm packages |
+| Python 3 | `build.py` | Build step only, standard library only. Nothing in Python runs for visitors |
+| CSV | `products.csv`, `settings.csv` | Content |
+| JSONC | `wrangler.jsonc` | Hosting configuration |
+
+The code was written with Claude Code (Anthropic) at the shop owner's direction. There is no CMS such as WordPress, Wix or Shopify.
+
 ## Files
 
 | Path | Purpose |
