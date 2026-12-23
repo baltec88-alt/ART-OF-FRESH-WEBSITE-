@@ -20,8 +20,7 @@ If something is typed wrong, the publish stops and the version already online st
 - This repository is public. Never add costs, stock lists, customer names, passwords or keys.
 - Never show a customer's full username. Mask it, for example `z*****h`.
 
-## Files
+## For web developers
 
-- `template.html`: text, layout and styles
-- `build.py`: checks the lists and makes `public/index.html` and `public/_headers`. Cloudflare runs it on each publish
-- `wrangler.jsonc`: Cloudflare settings
+- [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md): structure, build, hosting, security and testing
+- [CHANGELOG.md](CHANGELOG.md): what changed, why and how
