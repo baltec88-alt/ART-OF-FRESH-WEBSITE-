@@ -1,14 +1,14 @@
-group,brand,name,size,price,image
-her,Chloé,Signature Eau de Parfum,75ml,6520,chloe-signature
-her,Lanvin,Éclat d’Arpège Eau de Parfum,100ml,3460,lanvin-eclat-d-arpege
-her,Burberry,Brit For Her Eau de Toilette,100ml,3200,burberry-brit-for-her
-her,Clinique,Happy for Women,100ml,2950,clinique-happy
-him,Coach,For Men Eau de Toilette,100ml,4070,coach-for-men
-him,Davidoff,Cool Water Eau de Toilette,200ml,3220,davidoff-cool-water
-him,Armaf,Club de Nuit Intense Man,105ml,3140,armaf-club-de-nuit-intense-man
-him,Guy Laroche,Drakkar Noir Eau de Toilette,100ml,1930,drakkar-noir
-replica,Lazy Sunday Morning,Soft skin and bed linen,100ml,7150,
-replica,On a Date,Grapes and roses,100ml,7150,
-replica,From the Garden,Earth and tomato leaves,100ml,7150,
-replica,Autumn Vibes,Woody trail and red leaves,100ml,7150,
-replica,Under the Stars,Oud and leather,100ml,7150,
+group,brand,name,size,price,status,image,description
+her,Chloé,Signature Eau de Parfum,75ml,6520,available,chloe-signature,
+her,Lanvin,Éclat d’Arpège Eau de Parfum,100ml,3460,available,lanvin-eclat-d-arpege,
+her,Burberry,Brit For Her Eau de Toilette,100ml,3200,available,burberry-brit-for-her,
+her,Clinique,Happy for Women,100ml,2950,available,clinique-happy,
+him,Coach,For Men Eau de Toilette,100ml,4070,available,coach-for-men,
+him,Davidoff,Cool Water Eau de Toilette,200ml,3220,available,davidoff-cool-water,
+him,Armaf,Club de Nuit Intense Man,105ml,3140,available,armaf-club-de-nuit-intense-man,
+him,Guy Laroche,Drakkar Noir Eau de Toilette,100ml,1930,available,drakkar-noir,
+replica,Maison Margiela Replica,Lazy Sunday Morning,100ml,7150,available,,Soft skin and bed linen
+replica,Maison Margiela Replica,On a Date,100ml,7150,available,,Grapes and roses
+replica,Maison Margiela Replica,From the Garden,100ml,7150,available,,Earth and tomato leaves
+replica,Maison Margiela Replica,Autumn Vibes,100ml,7150,available,,Woody trail and red leaves
+replica,Maison Margiela Replica,Under the Stars,100ml,7150,available,,Oud and leather

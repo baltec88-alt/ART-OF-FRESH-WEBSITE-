@@ -2,7 +2,9 @@
   "name": "art-of-fresh",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "build": { "command": "python3 build.py" },
   "workers_dev": true,
+  "preview_urls": false,
   "routes": [
     { "pattern": "artoffreshph.com", "custom_domain": true },
     { "pattern": "www.artoffreshph.com", "custom_domain": true }

@@ -1,27 +1,139 @@
-"""Builds public/index.html from template.html and products.csv."""
-import csv, hashlib, html, pathlib, re
+"""Builds public/index.html and public/_headers from template.html, products.csv and settings.csv.
+
+Cloudflare runs this on every publish. If something in the lists is wrong it stops with a plain
+message, nothing is published, and the version already online stays up.
+"""
+import base64, csv, hashlib, html, pathlib, re, sys
+
 here = pathlib.Path(__file__).parent
-IG, SHOPEE, DATE = "https://ig.me/m/art.of.fresh", "https://shopee.ph/art.of.fresh", "20 December 2026"
+public = here / "public"
+problems = []
+
+
+def read(name, columns):
+    with (here / name).open(encoding="utf-8-sig", newline="") as f:
+        table = csv.DictReader(f)
+        missing = [c for c in columns if c not in (table.fieldnames or [])]
+        if missing:
+            sys.exit(f"{name}: missing column(s) {', '.join(missing)}")
+        # Row 1 is the header. Blank rows are ignored.
+        return [(n, {k: (v or "").strip() for k, v in row.items() if k})
+                for n, row in enumerate(table, 2) if any(v for v in row.values() if isinstance(v, str))]
+
+
+def check_products(rows):
+    seen, shown = set(), []
+    for n, p in rows:
+        say = lambda text: problems.append(f"products.csv row {n} ({p['brand']} {p['name']}): {text}")
+        p["status"] = p["status"].lower() or "available"
+        if p["group"] not in ("her", "him", "replica"):
+            say("group must be her, him or replica")
+        if p["status"] not in ("available", "sold out", "hidden"):
+            say("status must be available, sold out or hidden")
+        for c in ("brand", "name", "size"):
+            if not p[c]:
+                say(f"{c} is empty")
+        price = re.sub(r"[₱,\s]", "", p["price"])
+        if not re.fullmatch(r"[0-9]+", price) or not 300 <= int(price) <= 100000:
+            say(f"price '{p['price']}' must be a whole peso amount from 300 to 100,000")
+        else:
+            p["price"] = int(price)
+        if p["group"] != "replica":
+            if not re.fullmatch(r"[a-z0-9-]+", p["image"]):
+                say("image must be a file name in small letters, numbers and dashes, without .webp")
+            else:
+                for f in (f"{p['image']}.webp", f"{p['image']}-s.webp"):
+                    if not (public / "img" / f).is_file():
+                        say(f"picture public/img/{f} does not exist")
+        key = (p["brand"].lower(), p["name"].lower(), p["size"].lower())
+        if key in seen:
+            say("listed twice")
+        seen.add(key)
+        if p["status"] != "hidden":
+            shown.append(p)
+    return shown
+
+
+def check_settings(rows):
+    s = {p["setting"]: p["value"] for _, p in rows}
+    for k in ("prices_as_of", "bottles_sold", "five_star_reviews", "instagram_chat", "shopee_shop"):
+        if not s.get(k):
+            problems.append(f"settings.csv: {k} is missing")
+    # Order buttons may only ever lead to these two places.
+    for k, start in (("instagram_chat", "https://ig.me/m/"), ("shopee_shop", "https://shopee.ph/")):
+        if s.get(k) and not re.fullmatch(re.escape(start) + r"[\w.]+", s[k]):
+            problems.append(f"settings.csv: {k} must start with {start}")
+    return s
+
+
+products = check_products(read("products.csv", ["group", "brand", "name", "size", "price", "status", "image", "description"]))
+settings = check_settings(read("settings.csv", ["setting", "value"]))
+for g in ("her", "him", "replica"):
+    if not any(p["group"] == g for p in products):
+        problems.append(f"products.csv: at least one '{g}' perfume must be showing")
+if problems:
+    sys.exit("NOT PUBLISHED. Please fix:\n- " + "\n- ".join(problems))
+
 e = html.escape
-rows = list(csv.DictReader((here / "products.csv").open(encoding="utf-8")))
+
+
+def link(p, inner):
+    title = f'{p["brand"]} {p["name"]}, {p["size"]}'
+    out = p["status"] == "sold out"
+    ask = f"Hi! When will the {title} be back in stock?" if out else f"Hi! Is the {title} available?"
+    return f'<li{" class=out" if out else ""}><a href="{e(settings["instagram_chat"])}" data-ask="{e(ask)}">{inner}</a></li>'
+
+
+def price(p):
+    return "<strong>Sold out</strong>" if p["status"] == "sold out" else f'<strong>₱{p["price"]:,}</strong>'
+
 
 def card(p):
-    return (f'<li><a href="{IG}" data-ask="{e(p["brand"])} {e(p["name"])}, {e(p["size"])}"><figure><img src="img/{e(p["image"])}.webp" srcset="img/{e(p["image"])}-s.webp 400w, img/{e(p["image"])}.webp 700w" sizes="(max-width:900px) 45vw, 290px" alt="{e(p["brand"])} {e(p["name"])} bottle" '
-            f'width="700" height="760" loading="lazy"></figure><b>{e(p["brand"])}</b>'
-            f'<span>{e(p["name"])}, {e(p["size"])}</span><strong>₱{int(p["price"]):,}</strong></a></li>')
+    img = f'img/{p["image"]}'
+    return link(p, f'<figure><img src="{img}.webp" srcset="{img}-s.webp 400w, {img}.webp 700w" '
+                   f'sizes="(max-width:900px) 45vw, 290px" alt="{e(p["brand"])} {e(p["name"])} bottle" '
+                   f'width="700" height="760" loading="lazy"></figure><b>{e(p["brand"])}</b>'
+                   f'<span>{e(p["name"])}, {e(p["size"])}</span><i>{price(p)}<em>Ask us</em></i>')
+
 
 def line(p):
-    return (f'<li><a href="{IG}" data-ask="Maison Margiela Replica {e(p["brand"])}, {e(p["size"])}"><b>{e(p["brand"])}</b>'
-            f'<span>{e(p["name"])}</span><strong>₱{int(p["price"]):,}</strong></a></li>')
+    return link(p, f'<b>{e(p["name"])}</b><span>{e(p["description"])}</span>{price(p)}')
 
-pick = lambda g, f: "".join(f(p) for p in rows if p["group"] == g)
+
+pick = lambda g, f: "".join(f(p) for p in products if p["group"] == g)
 out = (here / "template.html").read_text(encoding="utf-8")
 for k, v in {"HER": pick("her", card), "HIM": pick("him", card), "REPLICA": pick("replica", line),
-             "IG": IG, "SHOPEE": SHOPEE, "DATE": DATE}.items():
+             "IG": e(settings["instagram_chat"]), "SHOPEE": e(settings["shopee_shop"]), "DATE": e(settings["prices_as_of"]),
+             "SOLD": e(settings["bottles_sold"]), "STARS": e(settings["five_star_reviews"])}.items():
     out = out.replace("{{" + k + "}}", v)
+
 
 # Stamp each picture and font link with its contents, so browsers never reuse an outdated copy.
 def stamp(m):
-    return f'{m[0]}?v={hashlib.md5((here / "public" / m[0]).read_bytes()).hexdigest()[:8]}'
+    return f"{m[0]}?v={hashlib.md5((public / m[0]).read_bytes()).hexdigest()[:8]}"
+
+
 out = re.sub(r"\b(?:img|fonts)/[\w-]+\.(?:webp|png|woff2)", stamp, out)
-(here / "public" / "index.html").write_text(out, encoding="utf-8")
+(public / "index.html").write_text(out, encoding="utf-8")
+
+
+# Tell browsers to run only the exact styles and script written here, and nothing from other sites.
+def hashes(tag):
+    found = set()
+    for page in ("index.html", "404.html"):
+        for body in re.findall(rf"<{tag}>(.*?)</{tag}>", (public / page).read_text(encoding="utf-8"), re.S):
+            found.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
+    return " ".join(sorted(found))
+
+
+policy = (f"default-src 'none'; script-src {hashes('script')}; style-src {hashes('style')}; img-src 'self'; font-src 'self'; "
+          "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
+(public / "_headers").write_text(f"""/*
+  Content-Security-Policy: {policy}
+  Strict-Transport-Security: max-age=15552000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)
+""", encoding="utf-8")
+print(f"Built the page with {len(products)} perfumes.")
