@@ -6,12 +6,13 @@ e = html.escape
 rows = list(csv.DictReader((here / "products.csv").open(encoding="utf-8")))
 
 def card(p):
-    return (f'<li><a href="{IG}"><figure><img src="img/{e(p["image"])}.jpg" alt="{e(p["brand"])} {e(p["name"])} bottle" '
+    return (f'<li><a href="{IG}" data-ask="{e(p["brand"])} {e(p["name"])}, {e(p["size"])}"><figure><img src="img/{e(p["image"])}.webp" srcset="img/{e(p["image"])}-s.webp 400w, img/{e(p["image"])}.webp 700w" sizes="(max-width:900px) 45vw, 290px" alt="{e(p["brand"])} {e(p["name"])} bottle" '
             f'width="700" height="760" loading="lazy"></figure><b>{e(p["brand"])}</b>'
             f'<span>{e(p["name"])}, {e(p["size"])}</span><strong>₱{int(p["price"]):,}</strong></a></li>')
 
 def line(p):
-    return f'<li><b>{e(p["brand"])}</b><span>{e(p["name"])}</span><strong>₱{int(p["price"]):,}</strong></li>'
+    return (f'<li><a href="{IG}" data-ask="Maison Margiela Replica {e(p["brand"])}, {e(p["size"])}"><b>{e(p["brand"])}</b>'
+            f'<span>{e(p["name"])}</span><strong>₱{int(p["price"]):,}</strong></a></li>')
 
 pick = lambda g, f: "".join(f(p) for p in rows if p["group"] == g)
 out = (here / "template.html").read_text(encoding="utf-8")
