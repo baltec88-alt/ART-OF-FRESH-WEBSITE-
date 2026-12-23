@@ -1,7 +1,7 @@
 {
   "name": "art-of-fresh",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "workers_dev": true,
   "routes": [
     { "pattern": "artoffreshph.com", "custom_domain": true },
