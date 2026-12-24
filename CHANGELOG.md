@@ -14,6 +14,11 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
+**Our own photos in the full list**
+- `photo` in `products.csv` points to a 360px square WebP in `public/img/shelf`, cropped from Art of Fresh's product shoot with all photo metadata removed. The build stops if the file is missing.
+- Photos were matched by reading the label. Where the version or size on the label differs from the list, the photo was left out.
+- Items with a photo come first. "Brand, A to Z" is now a sort option. Pictures load only when scrolled into view.
+
 **Mall prices and buyer photos**
 - `mall_price` shows a crossed-out mall price beside ours. Sources, same product and size: Rustan's (Chloé Signature 75ml, Clinique Happy 100ml, Coach for Men 100ml, Cool Water 125ml, Replica 100ml and 30ml) and Look At Me (Lanvin Éclat d'Arpège 100ml). Items without a confirmed match have none. The build rejects a mall price that isn't above ours.
 - Three reviews now carry the buyer's own photo from Shopee, cropped to the bottle, with usernames masked.

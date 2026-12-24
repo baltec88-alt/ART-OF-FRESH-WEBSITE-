@@ -54,6 +54,8 @@ def check_products(rows):
                 for f in (f"{p['image']}.webp", f"{p['image']}-s.webp"):
                     if not (public / "img" / f).is_file():
                         say(f"picture public/img/{f} does not exist")
+        if p["photo"] and not (re.fullmatch(r"[a-z0-9-]+", p["photo"]) and (public / "img/shelf" / f"{p['photo']}.webp").is_file()):
+            say(f"picture public/img/shelf/{p['photo']}.webp does not exist")
         key = (p["brand"].lower(), p["name"].lower(), p["size"].lower(), p["type"])
         if key in seen:
             say("listed twice")
@@ -84,7 +86,7 @@ def check_settings(rows):
     return s
 
 
-products = check_products(read("products.csv", ["brand", "name", "size", "price", "mall_price", "status", "for", "type", "scent", "image", "description"]))
+products = check_products(read("products.csv", ["brand", "name", "size", "price", "mall_price", "status", "for", "type", "scent", "image", "photo", "description"]))
 settings = check_settings(read("settings.csv", ["setting", "value"]))
 # Rows with a picture become the photo cards. Replica rows with a description become the Replica list.
 featured = {g: [p for p in products if p["image"] and p["for"] == g] for g in ("her", "him")}
@@ -131,23 +133,29 @@ def line(p):
     return link(p, f'<b>{e(p["name"])}</b><span>{e(p["description"])}</span>{price(p)}')
 
 
+def picture(p):
+    return f'img/shelf/{p["photo"]}.webp' if p["photo"] else f'img/{p["image"]}-s.webp' if p["image"] else ""
+
+
 def row(p):
     ml = re.fullmatch(r"([\d.]+)ml", p["size"])
     kind = p["type"] or ("small" if ml and float(ml[1]) <= 30 else "")
     tag = {"tester": "Tester", "set": "Set", "small": "Small size"}.get(kind)
     data = "".join(f' data-{k}="{e(str(v))}"' for k, v in
                    {"b": p["brand"], "f": p["for"], "s": p["scent"], "t": kind, "p": p["price"]}.items() if v)
-    return link(p, f'<b>{e(p["brand"])}</b><span>{e(full_name(p))}{f" <u>{tag}</u>" if tag else ""}</span>{price(p)}', data)
+    src = picture(p)
+    img = f'<img src="{src}" alt="" width="360" height="{360 if p["photo"] else 391}" loading="lazy">' if src else ""
+    return link(p, f'{img}<b>{e(p["brand"])}</b><span>{e(full_name(p))}{f" <u>{tag}</u>" if tag else ""}</span>{price(p)}', data)
 
 
 names = lambda k: "".join(f"<li>{e(n.strip())}</li>" for n in settings[k].split(";") if n.strip())
 pick = lambda g, f: "".join(f(p) for p in featured[g])
-everything = sorted(products, key=lambda p: (p["brand"].lower(), p["name"].lower(), p["type"]))
+everything = sorted(products, key=lambda p: (not picture(p), p["brand"].lower(), p["name"].lower(), p["type"]))
 options = lambda values: "".join(f"<option>{e(v)}</option>" for v in values)
 out = (here / "template.html").read_text(encoding="utf-8")
 for k, v in {"HER": pick("her", card), "HIM": pick("him", card), "REPLICA": pick("replica", line),
              "ALL": "".join(row(p) for p in everything), "COUNT": str(len(everything)),
-             "BRANDS": options(dict.fromkeys(p["brand"] for p in everything)),
+             "BRANDS": options(sorted({p["brand"] for p in everything}, key=str.lower)),
              "SCENTS": options(s for s in SCENTS if any(p["scent"] == s for p in products)),
              "IG": e(settings["instagram_chat"]), "SHOPEE": e(settings["shopee_shop"]), "DATE": e(settings["prices_as_of"]),
              "SOLD": e(settings["bottles_sold"]), "STARS": e(settings["five_star_reviews"]),

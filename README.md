@@ -8,6 +8,7 @@ Open `products.csv`, change the row and save. Nothing else is needed.
 
 - `price`: whole pesos, such as `6520`. Leave it empty to show "Ask for price"
 - `mall_price`: only a price seen in a real mall shop for the same size. Leave empty if unsure, and recheck now and then
+- `photo`: our own shop photo for the list, a file name in `public/img/shelf` (360px square, without `.webp`). Only use a photo of exactly that perfume, version and size
 - `status`: `available`, `sold out` (stays on the page without a price) or `hidden` (taken off the page)
 - `for`: `her`, `him`, `both` or `home`
 - `type`: `tester`, `set` or empty. Sizes of 30ml and below are tagged as small sizes automatically
