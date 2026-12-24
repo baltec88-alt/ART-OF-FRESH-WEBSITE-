@@ -4,6 +4,10 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 
 ## 24 December 2026
 
+**Payment, delivery and returns**
+- Added a section after "Two ways to order" covering payment methods, couriers, delivery cost, returns and the batch-code check, so buyers know before they message.
+- Both lists live in `settings.csv`, separated by semicolons. The build refuses anything that looks like an account or phone number.
+
 **Look**
 - Product tiles became framed cards with the price and an "Ask us" cue, so it is clear they can be tapped.
 - "below SRP" is set in gold italic, order steps are in numbered panels, and reviews sit on cream cards for easier reading.

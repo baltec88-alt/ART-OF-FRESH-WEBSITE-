@@ -56,13 +56,18 @@ def check_products(rows):
 
 def check_settings(rows):
     s = {p["setting"]: p["value"] for _, p in rows}
-    for k in ("prices_as_of", "bottles_sold", "five_star_reviews", "instagram_chat", "shopee_shop"):
+    for k in ("prices_as_of", "bottles_sold", "five_star_reviews", "instagram_chat", "shopee_shop",
+              "payment_methods", "delivery_couriers"):
         if not s.get(k):
             problems.append(f"settings.csv: {k} is missing")
     # Order buttons may only ever lead to these two places.
     for k, start in (("instagram_chat", "https://ig.me/m/"), ("shopee_shop", "https://shopee.ph/")):
         if s.get(k) and not re.fullmatch(re.escape(start) + r"[\w.]+", s[k]):
             problems.append(f"settings.csv: {k} must start with {start}")
+    # Names only. This repository is public, so stop anything that looks like an account or phone number.
+    for k in ("payment_methods", "delivery_couriers"):
+        if re.search(r"\d(?:[ -]?\d){4,}", s.get(k, "")):
+            problems.append(f"settings.csv: {k} must hold names only, never account or phone numbers")
     return s
 
 
@@ -100,11 +105,13 @@ def line(p):
     return link(p, f'<b>{e(p["name"])}</b><span>{e(p["description"])}</span>{price(p)}')
 
 
+names = lambda k: "".join(f"<li>{e(n.strip())}</li>" for n in settings[k].split(";") if n.strip())
 pick = lambda g, f: "".join(f(p) for p in products if p["group"] == g)
 out = (here / "template.html").read_text(encoding="utf-8")
 for k, v in {"HER": pick("her", card), "HIM": pick("him", card), "REPLICA": pick("replica", line),
              "IG": e(settings["instagram_chat"]), "SHOPEE": e(settings["shopee_shop"]), "DATE": e(settings["prices_as_of"]),
-             "SOLD": e(settings["bottles_sold"]), "STARS": e(settings["five_star_reviews"])}.items():
+             "SOLD": e(settings["bottles_sold"]), "STARS": e(settings["five_star_reviews"]),
+             "PAY": names("payment_methods"), "COURIERS": names("delivery_couriers")}.items():
     out = out.replace("{{" + k + "}}", v)
 
 
