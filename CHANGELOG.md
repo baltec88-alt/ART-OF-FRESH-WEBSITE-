@@ -12,6 +12,7 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added an "About Art of Fresh" section with the shop's story, mobile number, email and Instagram chat. The number and email come from `settings.csv`, are checked by the build, and also feed the structured data.
 - Added same-day delivery in Metro Manila, same-day shipping nationwide, and 7-day returns for damaged items.
 - Added three more five-star Shopee reviews, with usernames masked. The 10,000+ and 400+ figures were checked against the shop's own pinned post.
+- Added the company name and SEC registration number, checked against the certificate. The certificate itself stays out of this public repository because it holds personal details.
 - The story says "five years ago" (written December 2026), so update it as time passes.
 
 **Look**
