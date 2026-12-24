@@ -8,7 +8,10 @@ Open `products.csv`, change the row and save. Nothing else is needed.
 
 - `price`: whole pesos, such as `6520`
 - `status`: `available`, `sold out` (stays on the page without a price) or `hidden` (taken off the page)
-- `group`: `her`, `him` or `replica`
+- `for`: `her`, `him`, `both` or `home`
+- `type`: `tester`, `set` or empty. Sizes of 30ml and below are tagged as small sizes automatically
+- `scent`: `Fresh`, `Floral`, `Fruity`, `Woody`, `Spicy`, `Sweet`, `Musky` or empty
+- `image`: only for perfumes that should get a photo card
 - `image`: the picture's name. A new picture needs two files in `public/img`: `name.webp` (700px wide) and `name-s.webp` (400px wide)
 
 `settings.csv` holds the date shown beside the prices, the two numbers under the first photo, the Instagram and Shopee links, the payment methods and couriers (separate names with `;`, and never add account numbers), and the public contact number and email. Update `prices_as_of` whenever prices change.

@@ -55,7 +55,7 @@ The code was written with Claude Code (Anthropic) at the shop owner's direction.
 
 | Path | Purpose |
 | --- | --- |
-| `products.csv` | Perfumes, sizes, prices, stock status and image names |
+| `products.csv` | Every item shown: brand, size, price, stock status, who it is for, type, scent group and image name. Rows with an image also become photo cards |
 | `settings.csv` | Price date, headline numbers, Instagram and Shopee links, payment methods, couriers, public mobile number and email |
 | `template.html` | Markup, CSS and JavaScript, with `{{PLACEHOLDERS}}` for the data |
 | `build.py` | Validates the data, renders the page and writes the response headers |
@@ -67,7 +67,7 @@ The code was written with Claude Code (Anthropic) at the shop owner's direction.
 
 Run `python3 build.py`. It:
 
-1. Validates both CSV files: required columns, known groups and statuses, whole-peso prices from 300 to 100,000, image files present, no duplicates. The order links must point to `ig.me/m/` or `shopee.ph/`. Any failure exits with a non-zero code and lists every problem by row.
+1. Validates both CSV files: required columns, known statuses, types and scent groups, whole-peso prices from 300 to 100,000, image files present, no duplicates. The order links must point to `ig.me/m/` or `shopee.ph/`. Any failure exits with a non-zero code and lists every problem by row.
 2. Renders product cards and the Replica list. All CSV values are HTML-escaped.
 3. Appends `?v=<content hash>` to each image and font URL.
 4. Hashes the inline `<style>` and `<script>` blocks and writes the Content-Security-Policy into `public/_headers`.

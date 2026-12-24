@@ -4,6 +4,15 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 
 ## 25 December 2026
 
+**Full list**
+- The page now lists every item in stock on Shopee (218 rows, from the shop's 20 December export), with search, filters for brand, person, scent and type, and sorting by price. Duplicate Shopee listings are merged, using the higher price where they differed. Stock numbers are never stored here.
+- `products.csv` stays the single source for prices. `group` was replaced by `for`, `type` and `scent`.
+- The list is plain HTML and the script only hides, filters and sorts it, so it works without JavaScript and is readable by search engines. It adds about 8 KB compressed.
+- Scent groups are a general guide assigned by hand. Unclear ones are left empty.
+
+**Answers for buyers**
+- Added cash on delivery (buyers are asked to check their area), why prices are below the mall, and testers and small sizes.
+
 **Scent lines**
 - Each perfume card now shows its main notes, from the `description` column in `products.csv`. Other shops in the Philippines let buyers browse by scent, and this page did not say what the perfumes smell like.
 - Notes were taken from Sephora, Clinique, Parfumo, Lookfantastic, Perfume Studio MNL, Oz Hair and Beauty, and Wikipedia.
