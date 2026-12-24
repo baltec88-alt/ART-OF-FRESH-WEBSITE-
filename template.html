@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Art of Fresh | Authentic Designer Perfumes in the Philippines</title>
-<meta name="claude:search" content="Shop landing page for Art of Fresh, an authentic designer and niche perfume seller in the Philippines. Visitors browse featured perfumes with peso prices, read reviews, then order by Instagram message or on Shopee. Black marble and gold design with bottle photography.">
-<meta name="description" content="Authentic designer and niche perfumes below SRP in the Philippines. Order by Instagram message or on Shopee. Retail and wholesale.">
+<meta name="claude:search" content="Shop landing page for Art of Fresh, an authentic designer and niche perfume seller in the Philippines. Visitors browse perfumes with peso prices, use a scent finder, read reviews, then order on WhatsApp or Shopee. Black marble and gold design with bottle photography.">
+<meta name="description" content="Authentic designer and niche perfumes below SRP in the Philippines. Order on WhatsApp or Shopee. Retail and wholesale.">
 <meta property="og:title" content="Art of Fresh | Authentic designer and niche perfumes">
-<meta property="og:description" content="Authentic perfumes below SRP. Order on Instagram or Shopee.">
+<meta property="og:description" content="Authentic perfumes below SRP. Order on WhatsApp or Shopee.">
 <meta property="og:image" content="https://artoffreshph.com/img/share.jpg">
 <meta property="og:url" content="https://artoffreshph.com/">
 <link rel="canonical" href="https://artoffreshph.com/">
@@ -88,21 +88,23 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .shelf+.shelf{margin-top:52px}
 .shelf h3{margin-bottom:18px;font-size:30px}
 .shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.shelf li a{display:flex;flex-direction:column;height:100%;text-decoration:none;border:1px solid #35291a;border-radius:4px;background:#14110c;overflow:hidden;transition:border-color .25s}
-.shelf li a:hover{border-color:var(--gold)}
-.shelf a>b,.shelf a>span,.shelf a>i{margin-inline:18px}
+.shelf li{display:flex;flex-direction:column;border:1px solid #35291a;border-radius:4px;background:#14110c;overflow:hidden;transition:border-color .25s}
+.shelf li:hover{border-color:var(--gold)}
+.shelf li>a:first-child{display:flex;flex-direction:column;flex:1;text-decoration:none}
+.shelf a>b,.shelf a>span,.shelf a>strong{margin-inline:18px}
+.wa{display:grid;place-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--gold);border-radius:3px;font-size:15px;font-weight:600;text-decoration:none}
+.wa:hover{background:var(--gold);color:#1b1208}
+.shelf .wa{margin:14px 18px 18px}
 .shelf figure{margin:0 0 18px;background:linear-gradient(155deg,#fff7e6,#ecc98d 78%,#cf9d57);padding:26px 18px 10px;overflow:hidden}
 .shelf img{mix-blend-mode:multiply;width:100%;aspect-ratio:700/760;object-fit:contain;transition:transform .4s}
 .shelf a:hover img{transform:scale(1.04)}
 .shelf b{font:600 23px/1.15 Cormorant,Georgia,serif;display:block}
 .shelf span{display:block;font-size:15px;color:var(--soft);line-height:1.45;margin-block:4px 14px}
 .shelf q{quotes:none;display:block;margin:-4px 18px 16px;font:italic 500 19px/1.25 Cormorant,Georgia,serif;color:#eec47c}
-.shelf i{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-block:auto 0;padding:12px 0 14px;border-top:1px solid #35291a;font-style:normal}
-.shelf em{font-style:normal;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
-.shelf strong{font-size:18px}
+.shelf strong{font-size:18px;margin-top:auto}
 strong s{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--soft);white-space:nowrap}
 strong s small{font-size:inherit}
-.rows strong,.list strong{text-align:right}
+.rows strong s{display:inline;margin-left:6px}.list strong{text-align:right}
 .out figure img{opacity:.45}.out strong{color:var(--soft)}
 .shelf strong,.list strong{font-weight:600;color:#eec47c;font-variant-numeric:lining-nums tabular-nums}
 
@@ -114,7 +116,8 @@ strong s small{font-size:inherit}
 .replica .txt>p{color:#dcc9b0;margin:16px 0 26px}
 .list{list-style:none;margin:0 0 30px;padding:0}
 .list li{border-top:1px solid #6b4a30}
-.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:14px 0;text-decoration:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.list li>a:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:14px 0;text-decoration:none}
 .list a:hover b{color:#eec47c}
 .list b{font:600 24px/1.15 Cormorant,Georgia,serif}
 .list span{grid-column:1;font-size:15px;color:#dcc9b0}
@@ -128,20 +131,37 @@ strong s small{font-size:inherit}
 .find input,.find select{width:100%;min-height:48px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:#14110c;border:1px solid #7a6238;border-radius:3px}
 .count{margin:18px 0 6px;color:var(--soft);font-size:15px}
 .rows{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px)}
-.rows li{border-bottom:1px solid #35291a}
-.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;height:100%;padding:12px 0;text-decoration:none}
+.rows li{border-bottom:1px solid #35291a;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.rows li>a:first-child{display:grid;align-content:center;column-gap:16px;height:100%;padding:12px 0;text-decoration:none}
 .rows b{font:600 21px/1.2 Cormorant,Georgia,serif}
-.rows a:has(img){grid-template-columns:96px minmax(0,1fr) auto}
-.rows img{grid-row:1/3;width:96px;height:96px;object-fit:cover;border-radius:4px;background:#1d1610}
+.rows li>a:has(img){grid-template-columns:96px minmax(0,1fr)}
+.rows img{grid-row:1/4;width:96px;height:96px;object-fit:cover;border-radius:4px;background:#1d1610}
 .rows img[src*="-s.webp"]{filter:sepia(.35)}
 .rows img~b{align-self:end}
-.rows img~span{grid-column:2;align-self:start}
-.rows img~strong{grid-column:3}
+.rows img~strong{align-self:start}
 .rows a:hover b{color:#eec47c}
-.rows span{grid-column:1;font-size:15px;line-height:1.45;color:var(--soft)}
-.rows strong{grid-column:2;grid-row:1/3;font-weight:600;color:#eec47c;font-variant-numeric:lining-nums tabular-nums}
+.rows span{font-size:15px;line-height:1.45;color:var(--soft)}
+.rows strong{font-weight:600;color:#eec47c;font-variant-numeric:lining-nums tabular-nums}
 .rows .ask{font-size:15px;font-weight:500;color:var(--soft)}
 .rows u{text-decoration:none;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1px 7px;margin-left:4px}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.picks button{min-height:44px;padding:8px 18px;font:inherit;font-size:16px;font-weight:500;color:inherit;background:#14110c;border:1px solid #7a6238;border-radius:3px;cursor:pointer}
+.picks button:hover{border-color:#eec47c}
+.picks [aria-pressed=true]{background:#eec47c;border-color:#eec47c;color:#1b1208}
+
+/* Scent finder */
+.finder{border-top:1px solid var(--line)}
+fieldset{border:0;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+legend{font:600 25px/1.2 Cormorant,Georgia,serif;padding:0;margin-bottom:12px}
+fieldset label{position:relative;display:grid;cursor:pointer}
+fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+fieldset span{display:grid;align-content:center;min-height:48px;padding:8px 18px;font-weight:500;line-height:1.3;border:1px solid #7a6238;border-radius:3px;background:#14110c}
+fieldset small{font-size:14px;font-weight:400;color:var(--soft)}
+fieldset label:hover span{border-color:#eec47c}
+fieldset :checked+span{background:#eec47c;border-color:#eec47c;color:#1b1208}
+fieldset :checked+span small{color:#3d2b12}
+fieldset :focus-visible+span{outline:2px solid var(--gold);outline-offset:4px}
+.finder .rows{margin-bottom:0}
 button.btn{background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 
 /* How to order */
@@ -151,6 +171,7 @@ button.btn{background:none;color:inherit;font:inherit;font-weight:600;cursor:poi
 .order li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;align-items:baseline}
 .order li::before{content:counter(n);font:600 27px/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;color:#eec47c}
 .order .btn{margin-top:auto}
+.order .alt{color:var(--soft)}
 
 /* Payment and delivery */
 .order{padding-bottom:0}
@@ -218,27 +239,28 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  .find{grid-template-columns:repeat(2,minmax(0,1fr))}.find label:last-child{grid-column:1/-1}
  .rows,.order .two,.pay .cols,.about .wrap{grid-template-columns:minmax(0,1fr)}
  .shelf ul{gap:14px 12px}.shelf figure{padding:16px 8px 6px;margin-bottom:14px}
- .shelf a>b,.shelf a>span,.shelf a>i,.shelf a>q{margin-inline:12px}.shelf i{padding:10px 0 12px}.shelf em{font-size:14px}
+ .shelf a>b,.shelf a>span,.shelf a>strong,.shelf a>q{margin-inline:12px}.shelf .wa{margin:12px}
+ .rows .wa,.list .wa{padding-inline:14px}.rows li>a:has(img){grid-template-columns:84px minmax(0,1fr);column-gap:14px}.rows img{width:84px;height:84px}
  .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0a08f5;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
  .bar.on{transform:none;visibility:visible}.bar .btn{min-height:48px;padding:8px 18px}.bar .fill{flex:1}
  footer{padding-bottom:120px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.shelf li a,.bar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.shelf li,.bar{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <a href="#top" aria-label="Art of Fresh, top of page"><img src="img/logo.png" alt="Art of Fresh" width="320" height="162"></a>
- <nav aria-label="Main"><a href="#perfumes">Perfumes</a><a href="#all">Full list</a><a href="#order">How to order</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a></nav>
- <details class="menu"><summary aria-label="Menu"><span></span></summary><div><a href="#perfumes">Perfumes</a><a href="#replica">Margiela Replica</a><a href="#all">Full list</a><a href="#order">How to order</a><a href="#payment">Payment, delivery, returns</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></div></details>
- <a class="btn" href="{{IG}}">Message us</a>
+ <nav aria-label="Main"><a href="#perfumes">Perfumes</a><a href="#finder">Scent finder</a><a href="#all">Full list</a><a href="#order">How to order</a><a href="#reviews">Reviews</a></nav>
+ <details class="menu"><summary aria-label="Menu"><span></span></summary><div><a href="#perfumes">Perfumes</a><a href="#finder">Scent finder</a><a href="#replica">Margiela Replica</a><a href="#all">Full list</a><a href="#order">How to order</a><a href="#payment">Payment, delivery, returns</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></div></details>
+ <a class="btn" href="{{WA}}">Message us</a>
 </div></header>
 <main id="top">
 <section class="hero">
  <div>
   <h1>Authentic designer perfume, <em>below SRP</em></h1>
   <p>Designer and niche fragrances in the Philippines. Message us for same-day shipping, or check out on Shopee.</p>
-  <p class="acts"><a class="btn fill" href="{{IG}}">Order on Instagram</a><a class="btn" href="{{SHOPEE}}">Shop on Shopee</a></p>
+  <p class="acts"><a class="btn fill" href="{{WA}}">Order on WhatsApp</a><a class="btn" href="{{SHOPEE}}">Shop on Shopee</a></p>
  </div>
  <figure><img src="img/hero.webp" srcset="img/hero-s.webp 780w, img/hero.webp 1122w" sizes="(max-width:680px) 100vw, 50vw" width="1122" height="1200" alt="A hand holding a round lilac Lanvin perfume bottle in golden light" fetchpriority="high"></figure>
 </section>
@@ -250,10 +272,21 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 </dl></section>
 
 <section id="perfumes"><div class="wrap">
- <div class="head"><h2>Featured perfumes</h2><p>A few favourites from <a href="#all">our full list</a>. Tap any bottle to open our Instagram chat. A message with its name is copied for you to paste in.</p></div>
+ <div class="head"><h2>Featured perfumes</h2><p>A few favourites from <a href="#all">our full list</a>. Tap Order to open WhatsApp with your message already typed.</p></div>
  <div class="shelf"><h3>For her</h3><ul>{{HER}}</ul></div>
  <div class="shelf"><h3>For him</h3><ul>{{HIM}}</ul></div>
  <p class="note">Mall prices are what Rustan’s or Look At Me listed online for the same size in November and December 2026. Our prices are as of {{DATE}}, can change, and may differ from our Shopee shop. Message us to confirm price and stock.</p>
+</div></section>
+
+<section class="finder" id="finder" hidden><div class="wrap">
+ <div class="head"><h2>Find your scent</h2><p>Answer three questions and we’ll suggest perfumes from our list.</p></div>
+ <form id="quiz">
+  <fieldset><legend>Who is it for?</legend><label><input type="radio" name="who" value="her" checked><span>For her</span></label><label><input type="radio" name="who" value="him"><span>For him</span></label><label><input type="radio" name="who" value="both"><span>Unisex</span></label></fieldset>
+  <fieldset><legend>What do you like to smell?</legend><label><input type="radio" name="smell" value="Fresh" checked><span>Fresh<small>Clean and citrusy</small></span></label><label><input type="radio" name="smell" value="Floral"><span>Floral<small>Rose, jasmine</small></span></label><label><input type="radio" name="smell" value="Fruity"><span>Fruity<small>Pear, berries</small></span></label><label><input type="radio" name="smell" value="Woody"><span>Woody<small>Cedar, sandalwood</small></span></label><label><input type="radio" name="smell" value="Spicy"><span>Spicy<small>Warm and peppery</small></span></label><label><input type="radio" name="smell" value="Sweet"><span>Sweet<small>Vanilla, caramel</small></span></label><label><input type="radio" name="smell" value="Musky"><span>Musky<small>Soft, close to skin</small></span></label></fieldset>
+  <fieldset><legend>How much would you like to spend?</legend><label><input type="radio" name="cost" value="0-2000"><span>Under ₱2,000</span></label><label><input type="radio" name="cost" value="2000-4000" checked><span>₱2,000 to ₱4,000</span></label><label><input type="radio" name="cost" value="4000-7000"><span>₱4,000 to ₱7,000</span></label><label><input type="radio" name="cost" value="7000-1000000"><span>₱7,000 and up</span></label></fieldset>
+ </form>
+ <p class="count" id="found" role="status"></p>
+ <ul class="rows" id="matches"></ul>
 </div></section>
 
 <section class="replica" id="replica"><div class="in">
@@ -261,11 +294,12 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  <div class="txt"><h2>Maison Margiela Replica</h2>
  <p>Each scent recreates a memory. Replica is the name of Margiela’s original collection, and these are the authentic 100ml bottles.</p>
  <ul class="list">{{REPLICA}}</ul>
- <a class="btn" href="{{IG}}">Ask about Replica</a></div>
+ <a class="btn" href="{{WA_REPLICA}}">Ask about Replica</a></div>
 </div></section>
 
 <section class="all" id="all"><div class="wrap">
- <div class="head"><h2>Our full list</h2><p>{{COUNT}} items, including testers, small sizes and sets. Tap any one to ask about it on Instagram.</p></div>
+ <div class="head"><h2>Our full list</h2><p>{{COUNT}} items, including testers, small sizes and sets. Tap Order to open WhatsApp with your message already typed.</p></div>
+ <div class="picks" role="group" aria-label="Quick picks" hidden><button type="button" data-pick="best" aria-pressed="false">Best sellers</button><button type="button" data-pick="low" aria-pressed="false">Under ₱2,000</button><button type="button" data-pick="gift" aria-pressed="false">Gift sets</button><button type="button" data-pick="him" aria-pressed="false">For him</button><button type="button" data-pick="her" aria-pressed="false">For her</button><button type="button" data-pick="new" aria-pressed="false">New releases</button></div>
  <div class="find" hidden>
   <label class="wide">Search<input type="search" id="q" placeholder="Brand or perfume" autocomplete="off"></label>
   <label>Brand<select id="b"><option value="">All brands</option>{{BRANDS}}</select></label>
@@ -277,13 +311,13 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  <p class="count" id="count" role="status"></p>
  <ul class="rows" id="rows">{{ALL}}</ul>
  <button class="btn" id="more" type="button" hidden>Show the full list</button>
- <p class="note">Prices are as of {{DATE}}, for orders in our Instagram chat. They can change and may differ from our Shopee shop. Items marked “Ask for price” don’t have a price on this page yet. Scent groups are a general guide. Testers can come in different packaging, so ask us what’s included.</p>
+ <p class="note">Prices are as of {{DATE}}, for orders in our chat. They can change and may differ from our Shopee shop. Items marked “Ask for price” don’t have a price on this page yet. Best sellers come from our own sales records. New releases came out in 2025 or later. Scent groups are a general guide. Testers can come in different packaging, so ask us what’s included.</p>
 </div></section>
 
 <section class="order" id="order"><div class="wrap">
  <div class="head"><h2>Two ways to order</h2></div>
  <div class="two">
-  <div><h3>Message us on Instagram</h3><ol><li>Send us the perfume and size you want.</li><li>We confirm the price and that it’s in stock.</li><li>Ask for same-day shipping when you order.</li></ol><a class="btn fill" href="{{IG}}">Message @art.of.fresh</a></div>
+  <div><h3>Message us on WhatsApp</h3><ol><li>Tap Order beside a perfume, then send the message.</li><li>We confirm the price and that it’s in stock.</li><li>Ask for same-day shipping when you order.</li></ol><p class="alt">Prefer Instagram? <a href="{{IG}}">Message @art.of.fresh</a></p><a class="btn fill" href="{{WA}}">Open WhatsApp</a></div>
   <div><h3>Check out on Shopee</h3><ol><li>Open our Shopee shop and find your perfume.</li><li>Claim any shop vouchers showing.</li><li>Pay and track your order in the Shopee app.</li></ol><a class="btn" href="{{SHOPEE}}">Open our Shopee shop</a></div>
  </div>
 </div></section>
@@ -297,7 +331,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
   <div><h3>Why we cost less than the mall</h3><p>We keep our overheads low and sell straight to you, with fewer steps in between. You pay for the perfume, not for the extra layers.</p></div>
   <div><h3>Testers and small sizes</h3><p>We carry both. Choose Testers or Small sizes under Type in <a href="#all">our full list</a>.</p></div>
  </div>
- <p class="note">These are for orders in our Instagram chat. Orders on Shopee follow the options and rules shown there.</p>
+ <p class="note">These are for orders in our chat. Orders on Shopee follow the options and rules shown there.</p>
 </div></section>
 
 <section class="reviews" id="reviews"><div class="wrap">
@@ -315,7 +349,8 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <section class="about" id="about"><div class="wrap">
  <div><h2>About Art of Fresh</h2><p>Art of Fresh was started five years ago to bring people a wide selection of perfumes and toiletries, conveniently and hassle-free.</p><p class="reg">Art of Fresh is run by Orange Crab Corp.<br>SEC Company Reg. No. 2022060057256-09</p></div>
  <div id="contact"><h3>Contact us</h3><dl>
-  <div><dt>Mobile</dt><dd><a href="tel:{{TEL}}">{{PHONE}}</a></dd></div>
+  <div><dt>WhatsApp</dt><dd><a href="{{WA}}">{{PHONE}}</a></dd></div>
+  <div><dt>Call</dt><dd><a href="tel:{{TEL}}">{{PHONE}}</a></dd></div>
   <div><dt>Email</dt><dd><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></dd></div>
   <div><dt>Instagram</dt><dd><a href="{{IG}}">@art.of.fresh</a></dd></div>
  </dl></div>
@@ -324,7 +359,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <section class="trade" id="wholesale"><div class="wrap">
  <h2>Buying in bulk or reselling?</h2>
  <p>We’re open to wholesale and bulk orders, and we welcome resellers. Tell us what you’re looking for and how many.</p>
- <a class="btn fill" href="{{IG}}">Ask about wholesale</a>
+ <a class="btn fill" href="{{WA_TRADE}}">Ask about wholesale</a>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -332,22 +367,19 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  <nav aria-label="Footer"><a href="#perfumes">Perfumes</a><a href="#reviews">Reviews</a><a href="https://www.instagram.com/art.of.fresh/">Instagram</a><a href="{{SHOPEE}}">Shopee</a><a href="#order">How to order</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></nav>
  <small>Art of Fresh is an independent perfume seller. Brand names and trademarks belong to their owners.</small>
 </div></footer>
-<div class="bar"><a class="btn fill" href="{{IG}}">Order on Instagram</a><a class="btn" href="{{SHOPEE}}">Shopee</a></div>
+<div class="bar"><a class="btn fill" href="{{WA}}">Order on WhatsApp</a><a class="btn" href="{{SHOPEE}}">Shopee</a></div>
 <script>
-// Instagram links can't carry a message, so copy the perfume's name for the buyer to paste.
-document.querySelectorAll('a[data-ask]').forEach(function(a){a.addEventListener('click',function(){
-  if(navigator.clipboard)navigator.clipboard.writeText(a.dataset.ask).catch(function(){});
-})});
 // Search, filter and sort the full list. Without JavaScript the whole list simply shows.
 (function(){
-  var get=function(id){return document.getElementById(id)},list=get('rows'),rows=[].slice.call(list.children),open=false,first=20;
+  var get=function(id){return document.getElementById(id)},list=get('rows'),rows=[].slice.call(list.children),open=false,first=20,pick='';
+  var picks={best:function(d){return d.k==='best'},new:function(d){return d.k==='new'},low:function(d){return d.p&&+d.p<2000},gift:function(d){return d.t==='set'},him:function(d){return d.f==='him'},her:function(d){return d.f==='her'}};
   var plain=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f’'.]/g,'').toLowerCase()};
   rows.forEach(function(r){r.words=plain(r.querySelector('b').textContent+' '+r.querySelector('span').textContent)});
   function show(){
-    var words=plain(get('q').value).split(/\s+/),sort=get('o').value,order=+sort||0,any=get('q').value.trim();
+    var words=plain(get('q').value).split(/\s+/),sort=get('o').value,order=+sort||0,any=get('q').value.trim()||pick;
     ['b','f','s','t'].forEach(function(k){any=any||get(k).value});
     var hit=rows.filter(function(r){
-      return words.every(function(w){return r.words.indexOf(w)>=0})&&['b','f','s','t'].every(function(k){var v=get(k).value;return !v||r.dataset[k]===v||(k==='f'&&r.dataset.f==='both')});
+      return (!pick||picks[pick](r.dataset))&&words.every(function(w){return r.words.indexOf(w)>=0})&&['b','f','s','t'].every(function(k){var v=get(k).value;return !v||r.dataset[k]===v||(k==='f'&&r.dataset.f==='both')});
     });
     // Items without a price go last either way.
     if(order)hit.sort(function(x,y){var a=x.dataset.p,b=y.dataset.p;return a&&b?order*(a-b):a?-1:b?1:0});
@@ -358,10 +390,32 @@ document.querySelectorAll('a[data-ask]').forEach(function(a){a.addEventListener(
     get('more').hidden=shown.length===hit.length;
     get('count').textContent=!hit.length?'Nothing matches. Message us and we’ll check for you.':shown.length<hit.length?'Showing '+shown.length+' of '+hit.length:hit.length+(hit.length===1?' item':' items');
   }
-  document.querySelector('.find').hidden=false;
+  var bar=document.querySelector('.picks');bar.hidden=document.querySelector('.find').hidden=false;
+  bar.addEventListener('click',function(e){
+    var on=e.target.dataset.pick;if(!on)return;
+    pick=pick===on?'':on;
+    [].forEach.call(bar.children,function(b){b.setAttribute('aria-pressed',b.dataset.pick===pick)});
+    show();
+  });
   document.querySelector('.find').addEventListener('input',show);
   get('more').addEventListener('click',function(){var at=rows.filter(function(r){return !r.hidden}).length;open=true;show();list.children[at].querySelector('a').focus()});
   show();
+  // Scent finder: full-size bottles from the same list. Best sellers first, then ones with a photo.
+  var quiz=get('quiz');
+  function suggest(){
+    var who=quiz.elements.who.value,smell=quiz.elements.smell.value,cost=quiz.elements.cost.value.split('-');
+    var fits=rows.filter(function(r){var d=r.dataset;return d.p&&d.s===smell&&(d.f===who||d.f==='both')&&d.t!=='set'&&d.t!=='small'});
+    var hit=fits.filter(function(r){return +r.dataset.p>=+cost[0]&&+r.dataset.p<=+cost[1]}),near=!hit.length;
+    var rank=function(r){return (r.dataset.k==='best'?0:2)+(r.querySelector('img')?0:1)};
+    var mid=(+cost[0]+Math.min(+cost[1],9000))/2,off=function(r){return Math.abs(r.dataset.p-mid)};
+    hit=near?fits.sort(function(x,y){return off(x)-off(y)}):hit.sort(function(x,y){return rank(x)-rank(y)});
+    hit=hit.slice(0,6);
+    get('found').textContent=!hit.length?'We don’t have a match on this list. Message us and we’ll suggest one.':near?'Nothing at that price, so here are the closest.':hit.length+(hit.length===1?' suggestion':' suggestions');
+    get('matches').replaceChildren.apply(get('matches'),hit.map(function(r){var c=r.cloneNode(true);c.hidden=false;return c}));
+  }
+  get('finder').hidden=false;
+  quiz.addEventListener('change',suggest);
+  suggest();
 })();
 // Close the phone menu after a choice.
 var menu=document.querySelector('.menu');

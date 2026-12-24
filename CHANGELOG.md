@@ -14,13 +14,21 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
+**Easier ordering**
+- Every perfume has an Order button that opens WhatsApp with its name, size and price already typed. Instagram stays as a second choice.
+- Quick picks above the full list: best sellers, under ₱2,000, gift sets, for him, for her and new releases.
+- Scent finder: three questions (who, scent, budget) that suggest up to six perfumes from the list.
+- Every perfume has its own page at `/p/...` with product details for search engines, and the sitemap lists them all.
+- Cloudflare's visit counter is allowed by the security rules. It still has to be switched on in Cloudflare.
+- Two Kenneth Cole items were removed. The list is now 410 items.
+
 **Corrections from the owner**
 - Cash on delivery is Metro Manila only.
 - Narciso Rodriguez For Her EDT 100ml: the Shopee price was wrong, so it was removed and then replaced with the right one.
 - Buyers' photos must never show a face or a name. The three in use were checked: bottles and one hand only.
 
 **Prices for items that said "Ask for price"**
-- 186 items now show a price set by the owner. 9 still say "Ask for price" while the owner checks them.
+- 187 items now show a price set by the owner, and one set is marked sold out. The rest still say "Ask for price" while the owner checks them.
 - All AOF mists are ₱399, set by the owner.
 - The lowest price the build accepts went from 300 to 50 pesos, because small vials and mists cost less than 300.
 - The owner lowered 10 prices, so they can differ from Shopee until the shop there is updated. The notes beside the prices now say so.

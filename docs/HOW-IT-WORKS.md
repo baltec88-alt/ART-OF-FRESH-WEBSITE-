@@ -4,12 +4,13 @@ For anyone who works on websites and is picking this up. The [README](../README.
 
 ## Summary
 
-One static HTML page, no framework, no dependencies and no server code. A short Python script (standard library only) fills a template from two CSV files. Cloudflare Workers static assets serves the result. Orders happen on Instagram and Shopee, so the site has no cart, forms, accounts, cookies, analytics or database.
+Static HTML: a front page plus one page per perfume. No framework, no dependencies and no server code. A short Python script (standard library only) fills two templates from two CSV files. Cloudflare Workers static assets serves the result. Orders happen on WhatsApp, Instagram and Shopee, so the site has no cart, accounts, cookies or database.
 
 ```
 products.csv ─┐
 settings.csv ─┼─ build.py ─► public/index.html + public/_headers ─► Cloudflare ─► artoffreshph.com
-template.html ┘
+template.html ┤          + public/p/*.html + public/sitemap.xml
+perfume.html  ┘
 ```
 
 ## Who hosts what
@@ -22,7 +23,7 @@ template.html ┘
 | Security certificate | **Cloudflare** | Issued and renewed automatically |
 | Code and version history | **GitHub** | This repository, branch `main` |
 | Build and deploy | **Cloudflare Workers Builds** | Its GitHub access is limited to this repository |
-| Orders and payment | **Instagram and Shopee** | Outside this site. No order, payment or customer data passes through it |
+| Orders and payment | **WhatsApp, Instagram and Shopee** | Outside this site. No order, payment or customer data passes through it |
 
 The shop owner holds the Cloudflare and GitHub accounts. Ask them for access. Logins are never stored here.
 
@@ -44,7 +45,7 @@ The HTTP to HTTPS redirect and the minimum TLS version are domain settings in th
 | --- | --- | --- |
 | HTML5 | `template.html`, `public/404.html` | Page structure |
 | CSS3 | `<style>` in `template.html` | Layout and look. No Tailwind, Bootstrap or preprocessor |
-| JavaScript | `<script>` in `template.html` | Three small jobs, listed under Front end. No React, jQuery or npm packages |
+| JavaScript | `<script>` in `template.html` | Search, quick picks, scent finder and phone menu. No React, jQuery or npm packages |
 | Python 3 | `build.py` | Build step only, standard library only. Nothing in Python runs for visitors |
 | CSV | `products.csv`, `settings.csv` | Content |
 | JSONC | `wrangler.jsonc` | Hosting configuration |
@@ -57,18 +58,19 @@ The code was written with Claude Code (Anthropic) at the shop owner's direction.
 | --- | --- |
 | `products.csv` | Every item shown: brand, size, price, stock status, who it is for, type, scent group and image name. Rows with an image also become photo cards |
 | `settings.csv` | Price date, headline numbers, Instagram and Shopee links, payment methods, couriers, public mobile number and email |
-| `template.html` | Markup, CSS and JavaScript, with `{{PLACEHOLDERS}}` for the data |
+| `template.html` | Front page: markup, CSS and JavaScript, with `{{PLACEHOLDERS}}` for the data |
+| `perfume.html` | The page each perfume gets at `/p/<brand-name-size>` |
 | `build.py` | Validates the data, renders the page and writes the response headers |
 | `wrangler.jsonc` | Cloudflare configuration: domains, assets folder and build command |
-| `public/` | What gets served. `index.html` and `_headers` are generated, so do not edit them by hand |
+| `public/` | What gets served. `index.html`, `sitemap.xml`, `_headers` and `p/` are generated, so do not edit them by hand. `p/` is not committed, because Cloudflare builds it on each deploy |
 | `public/404.html` | Missing-page screen, edited by hand |
 
 ## Build
 
 Run `python3 build.py`. It:
 
-1. Validates both CSV files: required columns, known statuses, types and scent groups, whole-peso prices from 50 to 100,000, image files present, no duplicates. The order links must point to `ig.me/m/` or `shopee.ph/`. Any failure exits with a non-zero code and lists every problem by row.
-2. Renders product cards and the Replica list. All CSV values are HTML-escaped.
+1. Validates both CSV files: required columns, known statuses, types and scent groups, whole-peso prices from 50 to 100,000, image files present, no duplicates. The order links must point to `ig.me/m/` or `shopee.ph/`. WhatsApp links are made from `contact_phone`. Any failure exits with a non-zero code and lists every problem by row.
+2. Renders product cards, the Replica list, the full list, one page per perfume and the sitemap. All CSV values are HTML-escaped.
 3. Appends `?v=<content hash>` to each image and font URL.
 4. Hashes the inline `<style>` and `<script>` blocks and writes the Content-Security-Policy into `public/_headers`.
 
@@ -87,12 +89,12 @@ To preview: `python3 build.py && python3 -m http.server -d public 8000`. That se
 - **CSS:** inline in one `<style>` block, grouped by section. Colour tokens are on `:root`. Breakpoints are 900px (phone menu, two-column products) and 680px (single column, order bar).
 - **Fonts:** Cormorant and Work Sans, self-hosted as WOFF2 in Latin and Latin Extended subsets. Latin Extended is needed for the ₱ sign.
 - **Images:** WebP in two widths, chosen with `srcset`. Images below the fold load lazily. `share.jpg` stays JPEG for link previews.
-- **JavaScript:** one small inline script with three jobs. It copies an enquiry to the clipboard when a perfume is tapped (`ig.me` links cannot prefill a message), closes the phone menu after a choice, and shows the phone order bar once the hero buttons scroll away. Links and the menu work without it.
-- **Search and sharing:** title, description, canonical, Open Graph, `Store` structured data, `robots.txt` and `sitemap.xml`.
+- **JavaScript:** one inline script. It runs the search, filters, quick picks and scent finder over the full list, closes the phone menu after a choice, and shows the phone order bar once the hero buttons scroll away. Without it the whole list shows and every order link still works, because the WhatsApp messages are written into the links at build time.
+- **Search and sharing:** title, description, canonical, Open Graph, `Store` structured data, `Product` structured data on each perfume page, `robots.txt` and `sitemap.xml`.
 
 ## Security
 
-- The Content-Security-Policy defaults to `'none'`. Scripts and styles run only if their SHA-256 hash matches, and images and fonts load only from this site. **Inline `style=""` attributes, `onclick` handlers and third-party embeds are therefore blocked.** To add an embed or analytics, extend `policy` in `build.py`.
+- The Content-Security-Policy defaults to `'none'`. Scripts and styles run only if their SHA-256 hash matches, and images and fonts load only from this site. **Inline `style=""` attributes, `onclick` handlers and third-party embeds are therefore blocked.** The one outside script allowed is Cloudflare Web Analytics (`static.cloudflareinsights.com`), which uses no cookies and is switched on in the Cloudflare dashboard. To add anything else, extend `policy` in `build.py`.
 - Other headers: HSTS (180 days), `X-Frame-Options: DENY`, `nosniff`, a referrer policy and a permissions policy.
 - Public preview URLs are switched off.
 - This repository is public. It must never hold costs, stock lists, customer names, passwords or keys. Reviewer names are masked.
