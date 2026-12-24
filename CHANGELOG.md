@@ -14,9 +14,6 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
-**Lalamove pickup**
-- The delivery section now says buyers can book their own Lalamove pickup. The pickup address is given in chat only, never on the site.
-
 **Lighter look**
 - The owner asked for a cleaner, lighter page and approved a preview. The black background became white and warm cream, with dark text and gold kept for buttons and small details.
 - The colours are variables at the top of the styles in `template.html` and `perfume.html`: `--bg`, `--wash`, `--ink`, `--soft`, `--gold`, `--deep` (gold for text) and `--line`.
