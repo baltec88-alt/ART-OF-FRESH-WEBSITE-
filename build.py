@@ -39,7 +39,9 @@ def check_products(rows):
             if not p[c]:
                 say(f"{c} is empty")
         price = re.sub(r"[₱,\s]", "", p["price"])
-        if not re.fullmatch(r"[0-9]+", price) or not 300 <= int(price) <= 100000:
+        if not price and not p["image"]:
+            p["price"] = ""  # shown as "Ask for price"
+        elif not re.fullmatch(r"[0-9]+", price) or not 300 <= int(price) <= 100000:
             say(f"price '{p['price']}' must be a whole peso amount from 300 to 100,000")
         else:
             p["price"] = int(price)
@@ -106,6 +108,8 @@ def link(p, inner, attrs=""):
 
 
 def price(p):
+    if p["price"] == "" and p["status"] != "sold out":
+        return "<strong class=ask>Ask for price</strong>"
     return "<strong>Sold out</strong>" if p["status"] == "sold out" else f'<strong>₱{p["price"]:,}</strong>'
 
 
@@ -123,8 +127,8 @@ def line(p):
 
 
 def row(p):
-    ml = re.fullmatch(r"(\d+)ml", p["size"])
-    kind = p["type"] or ("small" if ml and int(ml[1]) <= 30 else "")
+    ml = re.fullmatch(r"([\d.]+)ml", p["size"])
+    kind = p["type"] or ("small" if ml and float(ml[1]) <= 30 else "")
     tag = {"tester": "Tester", "set": "Set", "small": "Small size"}.get(kind)
     data = "".join(f' data-{k}="{e(str(v))}"' for k, v in
                    {"b": p["brand"], "f": p["for"], "s": p["scent"], "t": kind, "p": p["price"]}.items() if v)

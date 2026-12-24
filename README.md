@@ -6,7 +6,7 @@ The site at https://artoffreshph.com. Every change saved to `main` publishes its
 
 Open `products.csv`, change the row and save. Nothing else is needed.
 
-- `price`: whole pesos, such as `6520`
+- `price`: whole pesos, such as `6520`. Leave it empty to show "Ask for price"
 - `status`: `available`, `sold out` (stays on the page without a price) or `hidden` (taken off the page)
 - `for`: `her`, `him`, `both` or `home`
 - `type`: `tester`, `set` or empty. Sizes of 30ml and below are tagged as small sizes automatically

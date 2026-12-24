@@ -10,6 +10,10 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - The list is plain HTML and the script only hides, filters and sorts it, so it works without JavaScript and is readable by search engines. It adds about 8 KB compressed.
 - Scent groups are a general guide assigned by hand. Unclear ones are left empty.
 
+**Inventory items**
+- Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
+- The shop's own mists are listed as AOF, matching their labels.
+
 **Answers for buyers**
 - Added cash on delivery (buyers are asked to check their area), why prices are below the mall, and testers and small sizes.
 
