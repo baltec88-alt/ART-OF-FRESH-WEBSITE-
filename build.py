@@ -102,7 +102,8 @@ def card(p):
     return link(p, f'<figure><img src="{img}.webp" srcset="{img}-s.webp 400w, {img}.webp 700w" '
                    f'sizes="(max-width:900px) 45vw, 290px" alt="{e(p["brand"])} {e(p["name"])} bottle" '
                    f'width="700" height="760" loading="lazy"></figure><b>{e(p["brand"])}</b>'
-                   f'<span>{e(p["name"])}, {e(p["size"])}</span><i>{price(p)}<em>Ask us</em></i>')
+                   f'<span>{e(p["name"])}, {e(p["size"])}</span>'
+                   f'{"<q>" + e(p["description"]) + "</q>" if p["description"] else ""}<i>{price(p)}<em>Ask us</em></i>')
 
 
 def line(p):

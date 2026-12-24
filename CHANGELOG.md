@@ -2,6 +2,12 @@
 
 Newest first. Dates are Philippine time. Each entry gives what changed, why and how.
 
+## 25 December 2026
+
+**Scent lines**
+- Each perfume card now shows its main notes, from the `description` column in `products.csv`. Other shops in the Philippines let buyers browse by scent, and this page did not say what the perfumes smell like.
+- Notes were taken from Sephora, Clinique, Parfumo, Lookfantastic, Perfume Studio MNL, Oz Hair and Beauty, and Wikipedia.
+
 ## 24 December 2026
 
 **Payment, delivery and returns**
