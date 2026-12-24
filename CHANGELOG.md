@@ -16,6 +16,7 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 
 **Simpler wording**
 - The owner asked for a simple, clean page. The notes under the prices, the full list and the payment section were removed, and the rest of the text was shortened. The facts did not change.
+- The top bar and the phone order bar are now solid, because buttons showed through them while scrolling.
 - `prices_as_of` was removed from `settings.csv`, because no page shows it any more.
 
 **Easier ordering**

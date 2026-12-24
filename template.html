@@ -57,7 +57,7 @@ h1 em,h2 em{font-weight:500;color:#eec47c}
 .acts{display:flex;flex-wrap:wrap;gap:14px}
 
 /* Header */
-header{position:sticky;top:0;z-index:5;background:#0b0a08f2;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
 header img{height:46px;width:auto}
 nav{display:flex;gap:26px;margin-left:auto}
@@ -240,7 +240,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  .shelf ul{gap:14px 12px}.shelf figure{padding:16px 8px 6px;margin-bottom:14px}
  .shelf a>b,.shelf a>span,.shelf a>strong,.shelf a>q{margin-inline:12px}.shelf .wa{margin:12px}
  .rows .wa,.list .wa{padding-inline:14px}.rows li>a:has(img){grid-template-columns:84px minmax(0,1fr);column-gap:14px}.rows img{width:84px;height:84px}
- .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0a08f5;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
  .bar.on{transform:none;visibility:visible}.bar .btn{min-height:48px;padding:8px 18px}.bar .fill{flex:1}
  footer{padding-bottom:120px}
 }
@@ -271,7 +271,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 </dl></section>
 
 <section id="perfumes"><div class="wrap">
- <div class="head"><h2>Featured perfumes</h2><p><a href="#all">See all perfumes</a></p></div>
+ <div class="head"><h2>Featured perfumes</h2><p>A few of our favourites. <a href="#all">See all perfumes</a></p></div>
  <div class="shelf"><h3>For her</h3><ul>{{HER}}</ul></div>
  <div class="shelf"><h3>For him</h3><ul>{{HIM}}</ul></div>
 </div></section>
@@ -290,7 +290,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <section class="replica" id="replica"><div class="in">
  <img src="img/replica.webp" srcset="img/replica-s.webp 780w, img/replica.webp 1080w" sizes="(max-width:680px) 100vw, 50vw" width="1080" height="1030" alt="Maison Margiela Replica bottles in amber, green and rose against dark brown" loading="lazy">
  <div class="txt"><h2>Maison Margiela Replica</h2>
- <p>Authentic 100ml bottles. Replica is the name of the collection, and each scent recreates a memory.</p>
+ <p>Each scent recreates a memory. 100ml bottles.</p>
  <ul class="list">{{REPLICA}}</ul>
  <a class="btn" href="{{WA_REPLICA}}">Ask about Replica</a></div>
 </div></section>
