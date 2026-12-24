@@ -56,7 +56,7 @@ The code was written with Claude Code (Anthropic) at the shop owner's direction.
 | Path | Purpose |
 | --- | --- |
 | `products.csv` | Perfumes, sizes, prices, stock status and image names |
-| `settings.csv` | Price date, headline numbers, Instagram and Shopee links, payment methods and couriers |
+| `settings.csv` | Price date, headline numbers, Instagram and Shopee links, payment methods, couriers, public mobile number and email |
 | `template.html` | Markup, CSS and JavaScript, with `{{PLACEHOLDERS}}` for the data |
 | `build.py` | Validates the data, renders the page and writes the response headers |
 | `wrangler.jsonc` | Cloudflare configuration: domains, assets folder and build command |

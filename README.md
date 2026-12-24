@@ -11,7 +11,7 @@ Open `products.csv`, change the row and save. Nothing else is needed.
 - `group`: `her`, `him` or `replica`
 - `image`: the picture's name. A new picture needs two files in `public/img`: `name.webp` (700px wide) and `name-s.webp` (400px wide)
 
-`settings.csv` holds the date shown beside the prices, the two numbers under the first photo, the Instagram and Shopee links, and the payment methods and couriers (separate names with `;`, and never add account numbers). Update `prices_as_of` whenever prices change.
+`settings.csv` holds the date shown beside the prices, the two numbers under the first photo, the Instagram and Shopee links, the payment methods and couriers (separate names with `;`, and never add account numbers), and the public contact number and email. Update `prices_as_of` whenever prices change.
 
 If something is typed wrong, the publish stops and the version already online stays up. The Cloudflare log names the row to fix.
 

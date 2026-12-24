@@ -57,13 +57,17 @@ def check_products(rows):
 def check_settings(rows):
     s = {p["setting"]: p["value"] for _, p in rows}
     for k in ("prices_as_of", "bottles_sold", "five_star_reviews", "instagram_chat", "shopee_shop",
-              "payment_methods", "delivery_couriers"):
+              "payment_methods", "delivery_couriers", "contact_phone", "contact_email"):
         if not s.get(k):
             problems.append(f"settings.csv: {k} is missing")
     # Order buttons may only ever lead to these two places.
     for k, start in (("instagram_chat", "https://ig.me/m/"), ("shopee_shop", "https://shopee.ph/")):
         if s.get(k) and not re.fullmatch(re.escape(start) + r"[\w.]+", s[k]):
             problems.append(f"settings.csv: {k} must start with {start}")
+    if s.get("contact_phone") and not re.fullmatch(r"09\d{9}", s["contact_phone"].replace(" ", "")):
+        problems.append("settings.csv: contact_phone must be an 11-digit mobile number starting with 09")
+    if s.get("contact_email") and not re.fullmatch(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", s["contact_email"]):
+        problems.append("settings.csv: contact_email is not a complete email address")
     # Names only. This repository is public, so stop anything that looks like an account or phone number.
     for k in ("payment_methods", "delivery_couriers"):
         if re.search(r"\d(?:[ -]?\d){4,}", s.get(k, "")):
@@ -111,7 +115,9 @@ out = (here / "template.html").read_text(encoding="utf-8")
 for k, v in {"HER": pick("her", card), "HIM": pick("him", card), "REPLICA": pick("replica", line),
              "IG": e(settings["instagram_chat"]), "SHOPEE": e(settings["shopee_shop"]), "DATE": e(settings["prices_as_of"]),
              "SOLD": e(settings["bottles_sold"]), "STARS": e(settings["five_star_reviews"]),
-             "PAY": names("payment_methods"), "COURIERS": names("delivery_couriers")}.items():
+             "PAY": names("payment_methods"), "COURIERS": names("delivery_couriers"),
+             "PHONE": e(settings["contact_phone"]), "TEL": "+63" + settings["contact_phone"].replace(" ", "")[1:],
+             "EMAIL": e(settings["contact_email"])}.items():
     out = out.replace("{{" + k + "}}", v)
 
 

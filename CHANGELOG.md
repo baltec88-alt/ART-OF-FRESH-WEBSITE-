@@ -8,6 +8,12 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added a section after "Two ways to order" covering payment methods, couriers, delivery cost, returns and the batch-code check, so buyers know before they message.
 - Both lists live in `settings.csv`, separated by semicolons. The build refuses anything that looks like an account or phone number.
 
+**Trust details**
+- Added an "About Art of Fresh" section with the shop's story, mobile number, email and Instagram chat. The number and email come from `settings.csv`, are checked by the build, and also feed the structured data.
+- Added same-day delivery in Metro Manila, same-day shipping nationwide, and 7-day returns for damaged items.
+- Added three more five-star Shopee reviews, with usernames masked. The 10,000+ and 400+ figures were checked against the shop's own pinned post.
+- The story says "five years ago" (written December 2026), so update it as time passes.
+
 **Look**
 - Product tiles became framed cards with the price and an "Ask us" cue, so it is clear they can be tapped.
 - "below SRP" is set in gold italic, order steps are in numbered panels, and reviews sit on cream cards for easier reading.

@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0b0a08">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Art of Fresh","url":"https://artoffreshph.com/","logo":"https://artoffreshph.com/img/logo.png","image":"https://artoffreshph.com/img/share.jpg","description":"Authentic designer and niche perfumes in the Philippines, retail and wholesale.","areaServed":"PH","currenciesAccepted":"PHP","sameAs":["https://www.instagram.com/art.of.fresh/","https://shopee.ph/art.of.fresh"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Art of Fresh","url":"https://artoffreshph.com/","logo":"https://artoffreshph.com/img/logo.png","image":"https://artoffreshph.com/img/share.jpg","description":"Authentic designer and niche perfumes in the Philippines, retail and wholesale.","areaServed":"PH","telephone":"{{TEL}}","email":"{{EMAIL}}","currenciesAccepted":"PHP","sameAs":["https://www.instagram.com/art.of.fresh/","https://shopee.ph/art.of.fresh"]}</script>
 <link rel="preload" href="fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts/cormorant-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -128,7 +128,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .order{padding-bottom:0}
 .pay{padding-top:clamp(36px,4vw,56px)}
 .pay .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,4vw,56px)}
-.pay p:not(.note){margin-top:16px;color:var(--soft)}
+.pay p:not(.note){margin-top:16px;color:var(--soft)}.pay p+p:not(.note){margin-top:8px}
 .pay ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pay li{border:1px solid var(--line);border-radius:3px;padding:8px 16px;font-weight:500}
 
@@ -139,6 +139,15 @@ blockquote{margin:0;display:flex;flex-direction:column;gap:14px;background:#fff6
 blockquote p{font:italic 500 25px/1.3 Cormorant,Georgia,serif}
 blockquote cite{margin-top:auto;font-style:normal;font-size:15px;font-weight:500}
 .stars{letter-spacing:3px;font-size:18px}
+
+/* About and contact */
+.about .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}
+.about p{font-size:19px;color:var(--soft);margin-top:18px;max-width:46ch}
+.about dl{margin:12px 0 0}
+.about dl div{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.about dt{color:var(--soft)}
+.about dd{margin:0}
+.about dd a{display:block;padding:13px 0;font-weight:500;overflow-wrap:anywhere;text-decoration-color:var(--gold);text-underline-offset:4px}
 
 /* Wholesale and footer */
 .trade{background:#0b0a08 url(img/marble-top.webp) center/cover;text-align:center}
@@ -174,7 +183,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  .proof dl{padding-block:30px;grid-template-columns:1fr 1.28fr .92fr}.proof dt{font-size:14px;line-height:1.3}
  .replica .in{grid-template-columns:minmax(0,1fr)}.replica .in>img{min-height:0;height:96vw}
  .replica .txt{padding-inline:20px}
- .order .two,.pay .cols{grid-template-columns:minmax(0,1fr)}
+ .order .two,.pay .cols,.about .wrap{grid-template-columns:minmax(0,1fr)}
  .shelf ul{gap:14px 12px}.shelf figure{padding:16px 8px 6px;margin-bottom:14px}
  .shelf a>b,.shelf a>span,.shelf a>i{margin-inline:12px}.shelf i{padding:10px 0 12px}.shelf em{font-size:14px}
  .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0a08f5;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
@@ -188,7 +197,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <header><div class="wrap">
  <a href="#top" aria-label="Art of Fresh, top of page"><img src="img/logo.png" alt="Art of Fresh" width="320" height="162"></a>
  <nav aria-label="Main"><a href="#perfumes">Perfumes</a><a href="#order">How to order</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a></nav>
- <details class="menu"><summary aria-label="Menu"><span></span></summary><div><a href="#perfumes">Perfumes</a><a href="#replica">Margiela Replica</a><a href="#order">How to order</a><a href="#payment">Payment, delivery, returns</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a></div></details>
+ <details class="menu"><summary aria-label="Menu"><span></span></summary><div><a href="#perfumes">Perfumes</a><a href="#replica">Margiela Replica</a><a href="#order">How to order</a><a href="#payment">Payment, delivery, returns</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></div></details>
  <a class="btn" href="{{IG}}">Message us</a>
 </div></header>
 <main id="top">
@@ -233,9 +242,9 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <section class="pay" id="payment"><div class="wrap">
  <div class="cols">
   <div><h3>How to pay</h3><ul>{{PAY}}</ul></div>
-  <div><h3>How we deliver</h3><ul>{{COURIERS}}</ul><p>We ship nationwide. The customer pays for delivery. Free delivery is subject to our approval.</p></div>
+  <div><h3>How we deliver</h3><ul>{{COURIERS}}</ul><p>Same-day delivery within Metro Manila. We ship nationwide, and orders are sent out the same day.</p><p>The customer pays for delivery. Free delivery is subject to our approval.</p></div>
   <div><h3>How to check it’s real</h3><p>You can check proof with the batch code on the perfume.</p></div>
-  <div><h3>Returns</h3><p>We accept returns if the item is still sealed.</p></div>
+  <div><h3>Returns</h3><p>We accept returns if the item is still sealed.</p><p>Damaged items can be returned within 7 days, subject to our approval.</p></div>
  </div>
  <p class="note">These are for orders in our Instagram chat. Orders on Shopee follow the options and rules shown there.</p>
 </div></section>
@@ -246,7 +255,19 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
   <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“First time buyer here in this store and the item I got is authentic! The packaging, bottle, scent and QR says it all!”</p><cite>k*****b</cite></blockquote>
   <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Got this for a deal price during sale. Seems authentic and legit, compared it with our old bottles here at home.”</p><cite>z*****h</cite></blockquote>
   <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Legitttt. Tysomuch”</p><cite>r*****i</cite></blockquote>
+  <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Received the package after 1-2 days. Legit item. The scent is citrus with light vanilla, very refreshing. Price is very affordable. Overall, a good buy.”</p><cite>n*****a</cite></blockquote>
+  <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“The product was delivered in a very secure package. The quality of the item is top notch. It was shipped quickly. Thank you!”</p><cite>d*****n</cite></blockquote>
+  <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Bilis ng shipping. Sobrang secured. Salamat po sa freebie, ang bango.”</p><cite>m*****0</cite></blockquote>
  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+ <div><h2>About Art of Fresh</h2><p>Art of Fresh was started five years ago to bring people a wide selection of perfumes and toiletries, conveniently and hassle-free.</p></div>
+ <div id="contact"><h3>Contact us</h3><dl>
+  <div><dt>Mobile</dt><dd><a href="tel:{{TEL}}">{{PHONE}}</a></dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></dd></div>
+  <div><dt>Instagram</dt><dd><a href="{{IG}}">@art.of.fresh</a></dd></div>
+ </dl></div>
 </div></section>
 
 <section class="trade" id="wholesale"><div class="wrap">
@@ -257,7 +278,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 </main>
 <footer><div class="wrap">
  <img src="img/logo.png" alt="Art of Fresh" width="320" height="162" loading="lazy">
- <nav aria-label="Footer"><a href="#perfumes">Perfumes</a><a href="#reviews">Reviews</a><a href="https://www.instagram.com/art.of.fresh/">Instagram</a><a href="{{SHOPEE}}">Shopee</a><a href="#order">How to order</a><a href="#wholesale">Wholesale</a></nav>
+ <nav aria-label="Footer"><a href="#perfumes">Perfumes</a><a href="#reviews">Reviews</a><a href="https://www.instagram.com/art.of.fresh/">Instagram</a><a href="{{SHOPEE}}">Shopee</a><a href="#order">How to order</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></nav>
  <small>Art of Fresh is an independent perfume seller. Brand names and trademarks belong to their owners.</small>
 </div></footer>
 <div class="bar"><a class="btn fill" href="{{IG}}">Order on Instagram</a><a class="btn" href="{{SHOPEE}}">Shopee</a></div>
