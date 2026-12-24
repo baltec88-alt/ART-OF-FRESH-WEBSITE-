@@ -18,7 +18,7 @@ Open `products.csv`, change the row and save. Nothing else is needed.
 
 Two more columns are optional. `pick` can be `best` (shows under Best sellers) or `new` (shows under New releases). `shopee` can hold the perfume's own Shopee link, without anything after a `?`. If it is empty, the page links to the whole shop.
 
-`settings.csv` holds the date shown beside the prices, the two numbers under the first photo, the Instagram and Shopee links, the payment methods and couriers (separate names with `;`, and never add account numbers), and the public contact number and email. Update `prices_as_of` whenever prices change.
+`settings.csv` holds the two numbers under the first photo, the Instagram and Shopee links, the payment methods and couriers (separate names with `;`, and never add account numbers), and the public contact number and email.
 
 If something is typed wrong, the publish stops and the version already online stays up. The Cloudflare log names the row to fix.
 

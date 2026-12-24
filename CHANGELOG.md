@@ -14,6 +14,10 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
+**Simpler wording**
+- The owner asked for a simple, clean page. The notes under the prices, the full list and the payment section were removed, and the rest of the text was shortened. The facts did not change.
+- `prices_as_of` was removed from `settings.csv`, because no page shows it any more.
+
 **Easier ordering**
 - Every perfume has an Order button that opens WhatsApp with its name, size and price already typed. Instagram stays as a second choice.
 - Quick picks above the full list: best sellers, under ₱2,000, gift sets, for him, for her and new releases.

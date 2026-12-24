@@ -83,8 +83,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 
 /* Product cards */
 .head{display:grid;gap:14px;margin-bottom:36px}
-.head p,.note{color:var(--soft)}
-.note{font-size:15px;margin-top:28px}
+.head p{color:var(--soft)}
 .shelf+.shelf{margin-top:52px}
 .shelf h3{margin-bottom:18px;font-size:30px}
 .shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
@@ -177,7 +176,7 @@ button.btn{background:none;color:inherit;font:inherit;font-weight:600;cursor:poi
 .order{padding-bottom:0}
 .pay{padding-top:clamp(36px,4vw,56px)}
 .pay .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,4vw,56px)}
-.pay p:not(.note){margin-top:16px;color:var(--soft)}.pay p+p:not(.note){margin-top:8px}
+.pay p{margin-top:16px;color:var(--soft)}.pay p+p{margin-top:8px}
 .pay ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pay li{border:1px solid var(--line);border-radius:3px;padding:8px 16px;font-weight:500}
 
@@ -251,15 +250,15 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <body>
 <header><div class="wrap">
  <a href="#top" aria-label="Art of Fresh, top of page"><img src="img/logo.png" alt="Art of Fresh" width="320" height="162"></a>
- <nav aria-label="Main"><a href="#perfumes">Perfumes</a><a href="#finder">Scent finder</a><a href="#all">Full list</a><a href="#order">How to order</a><a href="#reviews">Reviews</a></nav>
- <details class="menu"><summary aria-label="Menu"><span></span></summary><div><a href="#perfumes">Perfumes</a><a href="#finder">Scent finder</a><a href="#replica">Margiela Replica</a><a href="#all">Full list</a><a href="#order">How to order</a><a href="#payment">Payment, delivery, returns</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></div></details>
+ <nav aria-label="Main"><a href="#perfumes">Featured</a><a href="#finder">Scent finder</a><a href="#all">All perfumes</a><a href="#order">How to order</a><a href="#reviews">Reviews</a></nav>
+ <details class="menu"><summary aria-label="Menu"><span></span></summary><div><a href="#perfumes">Featured</a><a href="#finder">Scent finder</a><a href="#replica">Margiela Replica</a><a href="#all">All perfumes</a><a href="#order">How to order</a><a href="#payment">Payment, delivery, returns</a><a href="#reviews">Reviews</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></div></details>
  <a class="btn" href="{{WA}}">Message us</a>
 </div></header>
 <main id="top">
 <section class="hero">
  <div>
   <h1>Authentic designer perfume, <em>below SRP</em></h1>
-  <p>Designer and niche fragrances in the Philippines. Message us for same-day shipping, or check out on Shopee.</p>
+  <p>Designer and niche perfume, shipped anywhere in the Philippines.</p>
   <p class="acts"><a class="btn fill" href="{{WA}}">Order on WhatsApp</a><a class="btn" href="{{SHOPEE}}">Shop on Shopee</a></p>
  </div>
  <figure><img src="img/hero.webp" srcset="img/hero-s.webp 780w, img/hero.webp 1122w" sizes="(max-width:680px) 100vw, 50vw" width="1122" height="1200" alt="A hand holding a round lilac Lanvin perfume bottle in golden light" fetchpriority="high"></figure>
@@ -272,14 +271,13 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 </dl></section>
 
 <section id="perfumes"><div class="wrap">
- <div class="head"><h2>Featured perfumes</h2><p>A few favourites from <a href="#all">our full list</a>. Tap Order to open WhatsApp with your message already typed.</p></div>
+ <div class="head"><h2>Featured perfumes</h2><p><a href="#all">See all perfumes</a></p></div>
  <div class="shelf"><h3>For her</h3><ul>{{HER}}</ul></div>
  <div class="shelf"><h3>For him</h3><ul>{{HIM}}</ul></div>
- <p class="note">Mall prices are what Rustan’s or Look At Me listed online for the same size in November and December 2026. Our prices are as of {{DATE}}, can change, and may differ from our Shopee shop. Message us to confirm price and stock.</p>
 </div></section>
 
 <section class="finder" id="finder" hidden><div class="wrap">
- <div class="head"><h2>Find your scent</h2><p>Answer three questions and we’ll suggest perfumes from our list.</p></div>
+ <div class="head"><h2>Find your scent</h2><p>Three quick questions.</p></div>
  <form id="quiz">
   <fieldset><legend>Who is it for?</legend><label><input type="radio" name="who" value="her" checked><span>For her</span></label><label><input type="radio" name="who" value="him"><span>For him</span></label><label><input type="radio" name="who" value="both"><span>Unisex</span></label></fieldset>
   <fieldset><legend>What do you like to smell?</legend><label><input type="radio" name="smell" value="Fresh" checked><span>Fresh<small>Clean and citrusy</small></span></label><label><input type="radio" name="smell" value="Floral"><span>Floral<small>Rose, jasmine</small></span></label><label><input type="radio" name="smell" value="Fruity"><span>Fruity<small>Pear, berries</small></span></label><label><input type="radio" name="smell" value="Woody"><span>Woody<small>Cedar, sandalwood</small></span></label><label><input type="radio" name="smell" value="Spicy"><span>Spicy<small>Warm and peppery</small></span></label><label><input type="radio" name="smell" value="Sweet"><span>Sweet<small>Vanilla, caramel</small></span></label><label><input type="radio" name="smell" value="Musky"><span>Musky<small>Soft, close to skin</small></span></label></fieldset>
@@ -292,13 +290,13 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 <section class="replica" id="replica"><div class="in">
  <img src="img/replica.webp" srcset="img/replica-s.webp 780w, img/replica.webp 1080w" sizes="(max-width:680px) 100vw, 50vw" width="1080" height="1030" alt="Maison Margiela Replica bottles in amber, green and rose against dark brown" loading="lazy">
  <div class="txt"><h2>Maison Margiela Replica</h2>
- <p>Each scent recreates a memory. Replica is the name of Margiela’s original collection, and these are the authentic 100ml bottles.</p>
+ <p>Authentic 100ml bottles. Replica is the name of the collection, and each scent recreates a memory.</p>
  <ul class="list">{{REPLICA}}</ul>
  <a class="btn" href="{{WA_REPLICA}}">Ask about Replica</a></div>
 </div></section>
 
 <section class="all" id="all"><div class="wrap">
- <div class="head"><h2>Our full list</h2><p>{{COUNT}} items, including testers, small sizes and sets. Tap Order to open WhatsApp with your message already typed.</p></div>
+ <div class="head"><h2>All perfumes</h2><p>{{COUNT}} items, including testers, small sizes and sets.</p></div>
  <div class="picks" role="group" aria-label="Quick picks" hidden><button type="button" data-pick="best" aria-pressed="false">Best sellers</button><button type="button" data-pick="low" aria-pressed="false">Under ₱2,000</button><button type="button" data-pick="gift" aria-pressed="false">Gift sets</button><button type="button" data-pick="him" aria-pressed="false">For him</button><button type="button" data-pick="her" aria-pressed="false">For her</button><button type="button" data-pick="new" aria-pressed="false">New releases</button></div>
  <div class="find" hidden>
   <label class="wide">Search<input type="search" id="q" placeholder="Brand or perfume" autocomplete="off"></label>
@@ -310,32 +308,30 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  </div>
  <p class="count" id="count" role="status"></p>
  <ul class="rows" id="rows">{{ALL}}</ul>
- <button class="btn" id="more" type="button" hidden>Show the full list</button>
- <p class="note">Prices are as of {{DATE}}, for orders in our chat. They can change and may differ from our Shopee shop. Items marked “Ask for price” don’t have a price on this page yet. Best sellers come from our own sales records. New releases came out in 2025 or later. Scent groups are a general guide. Testers can come in different packaging, so ask us what’s included.</p>
+ <button class="btn" id="more" type="button" hidden>Show all</button>
 </div></section>
 
 <section class="order" id="order"><div class="wrap">
- <div class="head"><h2>Two ways to order</h2></div>
+ <div class="head"><h2>How to order</h2></div>
  <div class="two">
-  <div><h3>Message us on WhatsApp</h3><ol><li>Tap Order beside a perfume, then send the message.</li><li>We confirm the price and that it’s in stock.</li><li>Ask for same-day shipping when you order.</li></ol><p class="alt">Prefer Instagram? <a href="{{IG}}">Message @art.of.fresh</a></p><a class="btn fill" href="{{WA}}">Open WhatsApp</a></div>
-  <div><h3>Check out on Shopee</h3><ol><li>Open our Shopee shop and find your perfume.</li><li>Claim any shop vouchers showing.</li><li>Pay and track your order in the Shopee app.</li></ol><a class="btn" href="{{SHOPEE}}">Open our Shopee shop</a></div>
+  <div><h3>On WhatsApp</h3><ol><li>Tap Order beside any perfume and send the message.</li><li>We reply to confirm your order.</li><li>We ship it the same day.</li></ol><p class="alt">Prefer Instagram? <a href="{{IG}}">Message @art.of.fresh</a></p><a class="btn fill" href="{{WA}}">Open WhatsApp</a></div>
+  <div><h3>On Shopee</h3><ol><li>Find your perfume in our shop.</li><li>Add a voucher if there is one.</li><li>Pay and track your order in the app.</li></ol><a class="btn" href="{{SHOPEE}}">Open our Shopee shop</a></div>
  </div>
 </div></section>
 
 <section class="pay" id="payment"><div class="wrap">
  <div class="cols">
   <div><h3>How to pay</h3><ul>{{PAY}}</ul></div>
-  <div><h3>How we deliver</h3><ul>{{COURIERS}}</ul><p>Same-day delivery within Metro Manila. We ship nationwide, and orders are sent out the same day.</p><p>The customer pays for delivery. Free delivery is subject to our approval.</p></div>
-  <div><h3>How to check it’s real</h3><p>You can check proof with the batch code on the perfume.</p></div>
-  <div><h3>Returns</h3><p>We accept returns if the item is still sealed.</p><p>Damaged items can be returned within 7 days, subject to our approval.</p></div>
-  <div><h3>Why we cost less than the mall</h3><p>We keep our overheads low and sell straight to you, with fewer steps in between. You pay for the perfume, not for the extra layers.</p></div>
-  <div><h3>Testers and small sizes</h3><p>We carry both. Choose Testers or Small sizes under Type in <a href="#all">our full list</a>.</p></div>
+  <div><h3>How we deliver</h3><ul>{{COURIERS}}</ul><p>Same-day delivery in Metro Manila. Same-day shipping nationwide.</p><p>Buyers pay for delivery. Ask us if your order qualifies for free delivery.</p></div>
+  <div><h3>How to check it’s real</h3><p>Check the batch code on your perfume.</p></div>
+  <div><h3>Returns</h3><p>You can return items that are still sealed.</p><p>If an item arrives damaged, message us within 7 days. Returns need our approval.</p></div>
+  <div><h3>Why we cost less than the mall</h3><p>We keep our costs low and sell straight to you. You pay for the perfume, not the extra layers.</p></div>
+  <div><h3>Testers and small sizes</h3><p>We have both. Find them under Type in <a href="#all">All perfumes</a>. Tester packaging can differ, so ask us what’s included.</p></div>
  </div>
- <p class="note">These are for orders in our chat. Orders on Shopee follow the options and rules shown there.</p>
 </div></section>
 
 <section class="reviews" id="reviews"><div class="wrap">
- <h2>What our buyers say</h2><p>Five-star Shopee reviews. The photos were taken by the buyers.</p>
+ <h2>What our buyers say</h2><p>Five-star reviews from our Shopee shop.</p>
  <div class="q">
   <blockquote><img src="img/buyer-daisy.webp" alt="Buyer’s photo of a Marc Jacobs Daisy Eau So Intense bottle beside its box" width="523" height="523" loading="lazy"><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Package was secured and delivered to me after 1-2 days.”</p><cite>n*****a</cite></blockquote>
   <blockquote><img src="img/buyer-iconic.webp" alt="Buyer’s photo of an Armaf Club de Nuit Iconic bottle in hand" width="337" height="319" loading="lazy"><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“The product was delivered in a very secure package. The quality of the item is top notch. It was shipped quickly. Thank you!”</p><cite>d*****n</cite></blockquote>
@@ -347,7 +343,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
- <div><h2>About Art of Fresh</h2><p>Art of Fresh was started five years ago to bring people a wide selection of perfumes and toiletries, conveniently and hassle-free.</p><p class="reg">Art of Fresh is run by Orange Crab Corp.<br>SEC Company Reg. No. 2022060057256-09</p></div>
+ <div><h2>About Art of Fresh</h2><p>We started five years ago to make buying perfumes and toiletries easy, with a wide selection and no hassle.</p><p class="reg">Art of Fresh is run by Orange Crab Corp.<br>SEC Company Reg. No. 2022060057256-09</p></div>
  <div id="contact"><h3>Contact us</h3><dl>
   <div><dt>WhatsApp</dt><dd><a href="{{WA}}">{{PHONE}}</a></dd></div>
   <div><dt>Call</dt><dd><a href="tel:{{TEL}}">{{PHONE}}</a></dd></div>
@@ -358,14 +354,14 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 
 <section class="trade" id="wholesale"><div class="wrap">
  <h2>Buying in bulk or reselling?</h2>
- <p>We’re open to wholesale and bulk orders, and we welcome resellers. Tell us what you’re looking for and how many.</p>
+ <p>Tell us what you need and how many.</p>
  <a class="btn fill" href="{{WA_TRADE}}">Ask about wholesale</a>
 </div></section>
 </main>
 <footer><div class="wrap">
  <img src="img/logo.png" alt="Art of Fresh" width="320" height="162" loading="lazy">
- <nav aria-label="Footer"><a href="#perfumes">Perfumes</a><a href="#reviews">Reviews</a><a href="https://www.instagram.com/art.of.fresh/">Instagram</a><a href="{{SHOPEE}}">Shopee</a><a href="#order">How to order</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></nav>
- <small>Art of Fresh is an independent perfume seller. Brand names and trademarks belong to their owners.</small>
+ <nav aria-label="Footer"><a href="#perfumes">Featured</a><a href="#reviews">Reviews</a><a href="https://www.instagram.com/art.of.fresh/">Instagram</a><a href="{{SHOPEE}}">Shopee</a><a href="#order">How to order</a><a href="#wholesale">Wholesale</a><a href="#about">About and contact</a></nav>
+ <small>Independent perfume seller. Brand names belong to their owners.</small>
 </div></footer>
 <div class="bar"><a class="btn fill" href="{{WA}}">Order on WhatsApp</a><a class="btn" href="{{SHOPEE}}">Shopee</a></div>
 <script>
@@ -388,7 +384,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
     rows.forEach(function(r){r.hidden=true});
     shown.forEach(function(r){r.hidden=false;list.appendChild(r)});
     get('more').hidden=shown.length===hit.length;
-    get('count').textContent=!hit.length?'Nothing matches. Message us and we’ll check for you.':shown.length<hit.length?'Showing '+shown.length+' of '+hit.length:hit.length+(hit.length===1?' item':' items');
+    get('count').textContent=!hit.length?'No match. Message us and we’ll check for you.':shown.length<hit.length?'Showing '+shown.length+' of '+hit.length:hit.length+(hit.length===1?' item':' items');
   }
   var bar=document.querySelector('.picks');bar.hidden=document.querySelector('.find').hidden=false;
   bar.addEventListener('click',function(e){
@@ -410,7 +406,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
     var mid=(+cost[0]+Math.min(+cost[1],9000))/2,off=function(r){return Math.abs(r.dataset.p-mid)};
     hit=near?fits.sort(function(x,y){return off(x)-off(y)}):hit.sort(function(x,y){return rank(x)-rank(y)});
     hit=hit.slice(0,6);
-    get('found').textContent=!hit.length?'We don’t have a match on this list. Message us and we’ll suggest one.':near?'Nothing at that price, so here are the closest.':hit.length+(hit.length===1?' suggestion':' suggestions');
+    get('found').textContent=!hit.length?'No match. Message us and we’ll suggest one.':near?'Nothing at that price. These are the closest.':hit.length+(hit.length===1?' suggestion':' suggestions');
     get('matches').replaceChildren.apply(get('matches'),hit.map(function(r){var c=r.cloneNode(true);c.hidden=false;return c}));
   }
   get('finder').hidden=false;

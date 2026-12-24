@@ -84,7 +84,7 @@ def check_products(rows):
 
 def check_settings(rows):
     s = {p["setting"]: p["value"] for _, p in rows}
-    for k in ("prices_as_of", "bottles_sold", "five_star_reviews", "instagram_chat", "shopee_shop",
+    for k in ("bottles_sold", "five_star_reviews", "instagram_chat", "shopee_shop",
               "payment_methods", "delivery_couriers", "contact_phone", "contact_email"):
         if not s.get(k):
             problems.append(f"settings.csv: {k} is missing")
@@ -200,7 +200,7 @@ for k, v in {"HER": pick("her", card), "HIM": pick("him", card), "REPLICA": pick
              "ALL": "".join(row(p) for p in everything), "COUNT": str(len(everything)),
              "BRANDS": options(sorted({p["brand"] for p in everything}, key=str.lower)),
              "SCENTS": options(s for s in SCENTS if any(p["scent"] == s for p in products)),
-             "IG": e(settings["instagram_chat"]), "SHOPEE": e(settings["shopee_shop"]), "DATE": e(settings["prices_as_of"]),
+             "IG": e(settings["instagram_chat"]), "SHOPEE": e(settings["shopee_shop"]),
              "SOLD": e(settings["bottles_sold"]), "STARS": e(settings["five_star_reviews"]),
              "PAY": names("payment_methods"), "COURIERS": names("delivery_couriers"),
              "PHONE": e(settings["contact_phone"]), "TEL": tel,
@@ -246,7 +246,6 @@ def perfume_page(p):
               "FACTS": "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in facts.items() if v),
               "ORDER": e(order_link(p)), "WORD": "Order on WhatsApp" if cost else "Ask on WhatsApp",
               "SHOPEE": e(p["shopee"] or settings["shopee_shop"]), "SHOPEE_WORD": "Buy on Shopee" if p["shopee"] else "Visit our Shopee shop",
-              "PAY": e(settings["payment_methods"].replace(";", ",")), "DATE": e(settings["prices_as_of"]),
               "ALIKE": "<h2>You may also like</h2><ul>" + "".join(
                   f'<li><a href="/p/{q["slug"]}"><b>{e(q["brand"])}</b><span>{e(full_name(q))}</span>{price(q)}</a></li>'
                   for q in alike[:4]) + "</ul>" if alike else ""}
