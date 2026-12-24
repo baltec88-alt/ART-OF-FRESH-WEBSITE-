@@ -14,6 +14,11 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
+**Lighter look**
+- The owner asked for a cleaner, lighter page and approved a preview. The black background became white and warm cream, with dark text and gold kept for buttons and small details.
+- The colours are variables at the top of the styles in `template.html` and `perfume.html`: `--bg`, `--wash`, `--ink`, `--soft`, `--gold`, `--deep` (gold for text) and `--line`.
+- The first photo is now three bottles from the featured list. The marble and old first photos were removed, and the picture shown when the link is shared was remade to match.
+
 **Simpler wording**
 - The owner asked for a simple, clean page. The notes under the prices, the full list and the payment section were removed, and the rest of the text was shortened. The facts did not change.
 - The top bar and the phone order bar are now solid, because buttons showed through them while scrolling.
@@ -33,7 +38,7 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Buyers' photos must never show a face or a name. The three in use were checked: bottles and one hand only.
 
 **Prices for items that said "Ask for price"**
-- 187 items now show a price set by the owner, and one set is marked sold out. The rest still say "Ask for price" while the owner checks them.
+- 190 items now show a price set by the owner, and one set is marked sold out. The rest still say "Ask for price" while the owner checks them.
 - All AOF mists are ₱399, set by the owner.
 - The lowest price the build accepts went from 300 to 50 pesos, because small vials and mists cost less than 300.
 - The owner lowered 10 prices, so they can differ from Shopee until the shop there is updated. The notes beside the prices now say so.

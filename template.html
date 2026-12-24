@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Art of Fresh | Authentic Designer Perfumes in the Philippines</title>
-<meta name="claude:search" content="Shop landing page for Art of Fresh, an authentic designer and niche perfume seller in the Philippines. Visitors browse perfumes with peso prices, use a scent finder, read reviews, then order on WhatsApp or Shopee. Black marble and gold design with bottle photography.">
+<meta name="claude:search" content="Shop landing page for Art of Fresh, an authentic designer and niche perfume seller in the Philippines. Visitors browse perfumes with peso prices, use a scent finder, read reviews, then order on WhatsApp or Shopee. Light, clean design in white and warm cream with gold touches and bottle photography.">
 <meta name="description" content="Authentic designer and niche perfumes below SRP in the Philippines. Order on WhatsApp or Shopee. Retail and wholesale.">
 <meta property="og:title" content="Art of Fresh | Authentic designer and niche perfumes">
 <meta property="og:description" content="Authentic perfumes below SRP. Order on WhatsApp or Shopee.">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Art of Fresh">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0a08">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Art of Fresh","legalName":"Orange Crab Corp.","url":"https://artoffreshph.com/","logo":"https://artoffreshph.com/img/logo.png","image":"https://artoffreshph.com/img/share.jpg","description":"Authentic designer and niche perfumes in the Philippines, retail and wholesale.","areaServed":"PH","telephone":"{{TEL}}","email":"{{EMAIL}}","currenciesAccepted":"PHP","sameAs":["https://www.instagram.com/art.of.fresh/","https://shopee.ph/art.of.fresh"]}</script>
@@ -35,7 +35,7 @@
 @font-face { font-family: 'Work Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/work-sans-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Work Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/work-sans-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Colours and base type */
-:root{color-scheme:dark;--bg:#0b0a08;--ink:#f6ecd9;--soft:#cdbfa5;--gold:#dba850;--line:#4a3b22}
+:root{color-scheme:light;--bg:#fff;--wash:#faf6ef;--ink:#231c13;--soft:#665b4c;--gold:#d8a647;--deep:#875a12;--line:#e9e0d2;--edge:#94866f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
@@ -51,9 +51,9 @@ p{margin:0;max-width:62ch}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 section{padding-block:clamp(56px,8vw,112px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:3px;font-weight:600;text-decoration:none;border:1px solid var(--gold)}
-h1 em,h2 em{font-weight:500;color:#eec47c}
-.fill{background:linear-gradient(100deg,#b87f34,#f3cf87 48%,#c58f42);color:#1b1208}
-.btn:hover{filter:brightness(1.12)}
+h1 em,h2 em{font-weight:500;color:var(--deep)}
+.fill{background:var(--gold);color:var(--ink)}
+.btn:hover{background:var(--wash)}.fill:hover{background:#e5b95f}
 .acts{display:flex;flex-wrap:wrap;gap:14px}
 
 /* Header */
@@ -62,24 +62,25 @@ header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
 header img{height:46px;width:auto}
 nav{display:flex;gap:26px;margin-left:auto}
 nav a{text-decoration:none;font-size:16px;padding:10px 0}
-nav a:hover{color:var(--gold)}
+nav a:hover{color:var(--deep)}
 header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 
 /* Hero */
-.hero{padding:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(740px,calc(100vh - 72px));overflow:clip}
-.hero div{align-self:center;padding:56px 32px 56px max(20px,calc((100vw - 1240px)/2));display:grid;gap:26px;position:relative;z-index:1}
-.hero p{font-size:19px;color:var(--soft);max-width:42ch}
-.hero figure{margin:0;position:relative}
-.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),#0b0a0800 38%)}
+.hero{padding:0;background:var(--wash);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;min-height:min(620px,calc(100vh - 72px))}
+.hero div{padding:56px 32px 56px max(20px,calc((100vw - 1240px)/2));display:grid;gap:24px}
+.hero p{font-size:19px;max-width:42ch}
+.hero figure{margin:0;display:flex;align-items:flex-end;justify-content:center;padding:32px max(20px,calc((100vw - 1240px)/2)) 32px 0}
+.hero h1+p{color:var(--soft)}
+.hero figure img{width:31%;margin-inline:-1%;mix-blend-mode:multiply;filter:brightness(1.03)}
+.hero figure img:nth-child(2){width:44%}
 
 /* Numbers strip */
-.proof{padding:0;background:linear-gradient(#0b0a08a6,#0b0a08a6),url(img/marble-low.webp) center/cover;border-block:1px solid var(--line)}
+.proof{padding:0;border-bottom:1px solid var(--line)}
 .proof dl{margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding-block:44px}
 .proof dt{font-size:16px}
 .proof dl div{display:flex;flex-direction:column-reverse}
-.proof dl div+div{border-left:1px solid #6b5230}
-.proof dd{margin:0;font:600 clamp(34px,5vw,62px)/1.05 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;color:#eec47c}
+.proof dl div+div{border-left:1px solid var(--line)}
+.proof dd{margin:0;font:600 clamp(34px,5vw,62px)/1.05 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;color:var(--deep)}
 
 /* Product cards */
 .head{display:grid;gap:14px;margin-bottom:36px}
@@ -88,39 +89,39 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .shelf+.shelf{margin-top:52px}
 .shelf h3{margin-bottom:18px;font-size:30px}
 .shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.shelf li{display:flex;flex-direction:column;border:1px solid #35291a;border-radius:4px;background:#14110c;overflow:hidden;transition:border-color .25s}
-.shelf li:hover{border-color:var(--gold)}
+.shelf li{display:flex;flex-direction:column}
+
 .shelf li>a:first-child{display:flex;flex-direction:column;flex:1;text-decoration:none}
-.shelf a>b,.shelf a>span,.shelf a>strong{margin-inline:18px}
+
 .wa{display:grid;place-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--gold);border-radius:3px;font-size:15px;font-weight:600;text-decoration:none}
-.wa:hover{background:var(--gold);color:#1b1208}
-.shelf .wa{margin:14px 18px 18px}
-.shelf figure{margin:0 0 18px;background:linear-gradient(155deg,#fff7e6,#ecc98d 78%,#cf9d57);padding:26px 18px 10px;overflow:hidden}
-.shelf img{mix-blend-mode:multiply;width:100%;aspect-ratio:700/760;object-fit:contain;transition:transform .4s}
+.wa:hover{background:var(--gold);color:var(--ink)}
+.shelf .wa{margin-top:14px}
+.shelf figure{margin:0 0 16px;background:var(--wash);border-radius:4px;padding:26px 18px 10px;overflow:hidden}
+.shelf img{mix-blend-mode:multiply;filter:brightness(1.03);width:100%;aspect-ratio:700/760;object-fit:contain;transition:transform .4s}
 .shelf a:hover img{transform:scale(1.04)}
 .shelf b{font:600 23px/1.15 Cormorant,Georgia,serif;display:block}
 .shelf span{display:block;font-size:15px;color:var(--soft);line-height:1.45;margin-block:4px 14px}
-.shelf q{quotes:none;display:block;margin:-4px 18px 16px;font:italic 500 19px/1.25 Cormorant,Georgia,serif;color:#eec47c}
+.shelf q{quotes:none;display:block;margin:-4px 0 14px;font:italic 500 19px/1.25 Cormorant,Georgia,serif;color:var(--deep)}
 .shelf strong{font-size:18px;margin-top:auto}
 strong s{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--soft);white-space:nowrap}
 strong s small{font-size:inherit}
 .rows strong s{display:inline;margin-left:6px}.list strong{text-align:right}
 .out figure img{opacity:.45}.out strong{color:var(--soft)}
-.shelf strong,.list strong{font-weight:600;color:#eec47c;font-variant-numeric:lining-nums tabular-nums}
+.shelf strong,.list strong{font-weight:600;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 
 /* Margiela Replica list */
-.replica{background:#24160f;padding:0}
+.replica{background:var(--wash);padding:0}
 .replica .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .replica .in>img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 30%}
 .replica .txt{padding:clamp(48px,7vw,96px) max(20px,calc((100vw - 1240px)/2)) clamp(48px,7vw,96px) clamp(20px,5vw,72px);align-self:center}
-.replica .txt>p{color:#dcc9b0;margin:16px 0 26px}
+.replica .txt>p{color:var(--soft);margin:16px 0 26px}
 .list{list-style:none;margin:0 0 30px;padding:0}
-.list li{border-top:1px solid #6b4a30}
+.list li{border-top:1px solid var(--line)}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
 .list li>a:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:14px 0;text-decoration:none}
-.list a:hover b{color:#eec47c}
+.list a:hover b{color:var(--deep)}
 .list b{font:600 24px/1.15 Cormorant,Georgia,serif}
-.list span{grid-column:1;font-size:15px;color:#dcc9b0}
+.list span{grid-column:1;font-size:15px;color:var(--soft)}
 .list strong{grid-column:2;grid-row:1/3;align-self:center}
 
 /* Full list with search and filters */
@@ -128,48 +129,47 @@ strong s small{font-size:inherit}
 .all .head{margin-bottom:26px}
 .find{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:14px}
 .find label{display:grid;gap:6px;font-size:15px;color:var(--soft)}
-.find input,.find select{width:100%;min-height:48px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:#14110c;border:1px solid #7a6238;border-radius:3px}
+.find input,.find select{width:100%;min-height:48px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:3px}
 .count{margin:18px 0 6px;color:var(--soft);font-size:15px}
 .rows{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px)}
-.rows li{border-bottom:1px solid #35291a;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.rows li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .rows li>a:first-child{display:grid;align-content:center;column-gap:16px;height:100%;padding:12px 0;text-decoration:none}
 .rows b{font:600 21px/1.2 Cormorant,Georgia,serif}
 .rows li>a:has(img){grid-template-columns:96px minmax(0,1fr)}
-.rows img{grid-row:1/4;width:96px;height:96px;object-fit:cover;border-radius:4px;background:#1d1610}
-.rows img[src*="-s.webp"]{filter:sepia(.35)}
+.rows img{grid-row:1/4;width:96px;height:96px;object-fit:cover;border-radius:4px;background:var(--wash)}
 .rows img~b{align-self:end}
 .rows img~strong{align-self:start}
-.rows a:hover b{color:#eec47c}
+.rows a:hover b{color:var(--deep)}
 .rows span{font-size:15px;line-height:1.45;color:var(--soft)}
-.rows strong{font-weight:600;color:#eec47c;font-variant-numeric:lining-nums tabular-nums}
+.rows strong{font-weight:600;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .rows .ask{font-size:15px;font-weight:500;color:var(--soft)}
 .rows u{text-decoration:none;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1px 7px;margin-left:4px}
 .picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.picks button{min-height:44px;padding:8px 18px;font:inherit;font-size:16px;font-weight:500;color:inherit;background:#14110c;border:1px solid #7a6238;border-radius:3px;cursor:pointer}
-.picks button:hover{border-color:#eec47c}
-.picks [aria-pressed=true]{background:#eec47c;border-color:#eec47c;color:#1b1208}
+.picks button{min-height:44px;padding:8px 18px;font:inherit;font-size:16px;font-weight:500;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:3px;cursor:pointer}
+.picks button:hover{border-color:var(--ink)}
+.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* Scent finder */
-.finder{border-top:1px solid var(--line)}
+.finder{background:var(--wash)}
 fieldset{border:0;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 legend{font:600 25px/1.2 Cormorant,Georgia,serif;padding:0;margin-bottom:12px}
 fieldset label{position:relative;display:grid;cursor:pointer}
 fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-fieldset span{display:grid;align-content:center;min-height:48px;padding:8px 18px;font-weight:500;line-height:1.3;border:1px solid #7a6238;border-radius:3px;background:#14110c}
+fieldset span{display:grid;align-content:center;min-height:48px;padding:8px 18px;font-weight:500;line-height:1.3;border:1px solid var(--edge);border-radius:3px;background:var(--bg)}
 fieldset small{font-size:14px;font-weight:400;color:var(--soft)}
-fieldset label:hover span{border-color:#eec47c}
-fieldset :checked+span{background:#eec47c;border-color:#eec47c;color:#1b1208}
-fieldset :checked+span small{color:#3d2b12}
+fieldset label:hover span{border-color:var(--ink)}
+fieldset :checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+fieldset :checked+span small{color:#e9e0d2}
 fieldset :focus-visible+span{outline:2px solid var(--gold);outline-offset:4px}
 .finder .rows{margin-bottom:0}
 button.btn{background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 
 /* How to order */
 .order .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-.order .two>div{border:1px solid var(--line);border-top:2px solid var(--gold);background:#14110c;padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.order .two>div{border:1px solid var(--line);border-top:2px solid var(--gold);background:var(--bg);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .order ol{list-style:none;counter-reset:n;margin:0 0 8px;padding:0;color:var(--soft);display:grid;gap:12px}
 .order li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;align-items:baseline}
-.order li::before{content:counter(n);font:600 27px/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;color:#eec47c}
+.order li::before{content:counter(n);font:600 27px/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;color:var(--deep)}
 .order .btn{margin-top:auto}
 .order .alt{color:var(--soft)}
 
@@ -182,14 +182,14 @@ button.btn{background:none;color:inherit;font:inherit;font-weight:600;cursor:poi
 .pay li{border:1px solid var(--line);border-radius:3px;padding:8px 16px;font-weight:500}
 
 /* Reviews */
-.reviews{background:linear-gradient(115deg,#f8e2b8,#d9a55c 55%,#b5793a);color:#1d1308}
+.reviews{background:var(--wash)}
 .reviews .q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
-blockquote{margin:0;display:flex;flex-direction:column;gap:14px;background:#fff6e2;border-radius:4px;padding:28px 26px}
+blockquote{margin:0;display:flex;flex-direction:column;gap:14px;background:var(--bg);border-radius:4px;padding:28px 26px}
 blockquote p{font:italic 500 25px/1.3 Cormorant,Georgia,serif}
 blockquote cite{margin-top:auto;font-style:normal;font-size:15px;font-weight:500}
 .reviews h2+p{margin-top:12px}
 blockquote img{width:calc(100% + 52px);max-width:none;margin:-28px -26px 6px;aspect-ratio:1;object-fit:cover;border-radius:4px 4px 0 0}
-.stars{letter-spacing:3px;font-size:18px}
+.stars{color:#b47c1e;letter-spacing:3px;font-size:18px}
 
 /* About and contact */
 .about .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}
@@ -202,9 +202,9 @@ blockquote img{width:calc(100% + 52px);max-width:none;margin:-28px -26px 6px;asp
 .about dd a{display:block;padding:13px 0;font-weight:500;overflow-wrap:anywhere;text-decoration-color:var(--gold);text-underline-offset:4px}
 
 /* Wholesale and footer */
-.trade{background:#0b0a08 url(img/marble-top.webp) center/cover;text-align:center}
+.trade{background:var(--wash);text-align:center}
 .trade .wrap{display:grid;gap:22px;justify-items:center}
-.trade p{color:var(--ink)}
+.trade p{color:var(--soft)}
 footer{border-top:1px solid var(--line);padding:44px 0 56px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
 footer img{width:150px}
@@ -217,9 +217,9 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary span{width:24px;height:12px;border-block:2px solid var(--ink);transition:height .2s}
 .menu[open] summary span{height:2px;border-bottom:0}
-.menu div{position:absolute;right:0;top:58px;width:250px;background:#14110c;border:1px solid var(--line);border-radius:4px;padding:6px 20px;box-shadow:0 18px 40px #000a}
+.menu div{position:absolute;right:0;top:58px;width:250px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 20px;box-shadow:0 14px 36px #231c1326}
 .menu a{display:block;padding:13px 0;text-decoration:none}
-.menu a+a{border-top:1px solid #35291a}
+.menu a+a{border-top:1px solid var(--line)}
 .bar{display:none}
 
 @media(max-width:900px){
@@ -230,22 +230,22 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 }
 @media(max-width:680px){
  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
- .hero figure{order:-1;height:92vw;max-height:52vh}
- .hero figure::after{background:linear-gradient(0deg,var(--bg),#0b0a0800 40%)}
- .hero div{padding:10px 20px 48px;gap:20px}.hero .btn{flex:1 1 100%}
+ .hero figure{order:-1;padding:28px 6px 0}.hero figure img{width:33%}.hero figure img:nth-child(2){width:48%;margin-inline:-6%}
+
+ .hero div{padding:18px 20px 44px;gap:18px}.hero .btn{flex:1 1 100%}
  .proof dl{padding-block:30px;grid-template-columns:1fr 1.28fr .92fr}.proof dt{font-size:14px;line-height:1.3}
  .replica .in{grid-template-columns:minmax(0,1fr)}.replica .in>img{min-height:0;height:96vw}
  .replica .txt{padding-inline:20px}
  .find{grid-template-columns:repeat(2,minmax(0,1fr))}.find label:last-child{grid-column:1/-1}
  .rows,.order .two,.pay .cols,.about .wrap{grid-template-columns:minmax(0,1fr)}
  .shelf ul{gap:14px 12px}.shelf figure{padding:16px 8px 6px;margin-bottom:14px}
- .shelf a>b,.shelf a>span,.shelf a>strong,.shelf a>q{margin-inline:12px}.shelf .wa{margin:12px}
+ 
  .rows .wa,.list .wa{padding-inline:14px}.rows li>a:has(img){grid-template-columns:84px minmax(0,1fr);column-gap:14px}.rows img{width:84px;height:84px}
  .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
  .bar.on{transform:none;visibility:visible}.bar .btn{min-height:48px;padding:8px 18px}.bar .fill{flex:1}
  footer{padding-bottom:120px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.shelf li,.bar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf img,.bar{transition:none}}
 </style>
 </head>
 <body>
@@ -262,7 +262,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
   <p>Designer and niche perfume, shipped anywhere in the Philippines.</p>
   <p class="acts"><a class="btn fill" href="{{WA}}">Order on WhatsApp</a><a class="btn" href="{{SHOPEE}}">Shop on Shopee</a></p>
  </div>
- <figure><img src="img/hero.webp" srcset="img/hero-s.webp 780w, img/hero.webp 1122w" sizes="(max-width:680px) 100vw, 50vw" width="1122" height="1200" alt="A hand holding a round lilac Lanvin perfume bottle in golden light" fetchpriority="high"></figure>
+ <figure><img src="img/lanvin-eclat-d-arpege.webp" alt="Lanvin Éclat d’Arpège" width="700" height="760"><img src="img/chloe-signature.webp" alt="Chloé Signature" width="700" height="760" fetchpriority="high"><img src="img/clinique-happy.webp" alt="Clinique Happy" width="700" height="760"></figure>
 </section>
 
 <section class="proof" aria-label="Art of Fresh in numbers"><dl class="wrap">
