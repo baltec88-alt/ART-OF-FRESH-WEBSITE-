@@ -21,6 +21,7 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 
 **Prices for items that said "Ask for price"**
 - 186 items now show a price set by the owner. 9 still say "Ask for price" while the owner checks them.
+- All AOF mists are ₱399, set by the owner.
 - The lowest price the build accepts went from 300 to 50 pesos, because small vials and mists cost less than 300.
 - The note under the list now says which prices are Shopee prices and which are for Instagram orders.
 
