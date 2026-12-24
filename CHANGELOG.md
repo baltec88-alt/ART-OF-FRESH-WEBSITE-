@@ -14,6 +14,11 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
+**Corrections from the owner**
+- Cash on delivery is Metro Manila only.
+- Narciso Rodriguez For Her EDT 100ml: the Shopee price was wrong, so it shows "Ask for price" until the right one is given.
+- Buyers' photos must never show a face or a name. The three in use were checked: bottles and one hand only.
+
 **Our own photos in the full list**
 - `photo` in `products.csv` points to a 360px square WebP in `public/img/shelf`, cropped from Art of Fresh's product shoot with all photo metadata removed. The build stops if the file is missing.
 - Photos were matched by reading the label. Where the version or size on the label differs from the list, the photo was left out.
@@ -24,7 +29,7 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Three reviews now carry the buyer's own photo from Shopee, cropped to the bottle, with usernames masked.
 
 **Answers for buyers**
-- Added cash on delivery (buyers are asked to check their area), why prices are below the mall, and testers and small sizes.
+- Added cash on delivery (Metro Manila only), why prices are below the mall, and testers and small sizes.
 
 **Scent lines**
 - Each perfume card now shows its main notes, from the `description` column in `products.csv`. Other shops in the Philippines let buyers browse by scent, and this page did not say what the perfumes smell like.
