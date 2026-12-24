@@ -67,7 +67,7 @@ The code was written with Claude Code (Anthropic) at the shop owner's direction.
 
 Run `python3 build.py`. It:
 
-1. Validates both CSV files: required columns, known statuses, types and scent groups, whole-peso prices from 300 to 100,000, image files present, no duplicates. The order links must point to `ig.me/m/` or `shopee.ph/`. Any failure exits with a non-zero code and lists every problem by row.
+1. Validates both CSV files: required columns, known statuses, types and scent groups, whole-peso prices from 50 to 100,000, image files present, no duplicates. The order links must point to `ig.me/m/` or `shopee.ph/`. Any failure exits with a non-zero code and lists every problem by row.
 2. Renders product cards and the Replica list. All CSV values are HTML-escaped.
 3. Appends `?v=<content hash>` to each image and font URL.
 4. Hashes the inline `<style>` and `<script>` blocks and writes the Content-Security-Policy into `public/_headers`.

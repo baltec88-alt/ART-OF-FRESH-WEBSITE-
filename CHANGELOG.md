@@ -16,8 +16,13 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 
 **Corrections from the owner**
 - Cash on delivery is Metro Manila only.
-- Narciso Rodriguez For Her EDT 100ml: the Shopee price was wrong, so it shows "Ask for price" until the right one is given.
+- Narciso Rodriguez For Her EDT 100ml: the Shopee price was wrong, so it was removed and then replaced with the right one.
 - Buyers' photos must never show a face or a name. The three in use were checked: bottles and one hand only.
+
+**Prices for items that said "Ask for price"**
+- 186 items now show a price set by the owner. 9 still say "Ask for price" while the owner checks them.
+- The lowest price the build accepts went from 300 to 50 pesos, because small vials and mists cost less than 300.
+- The note under the list now says which prices are Shopee prices and which are for Instagram orders.
 
 **Our own photos in the full list**
 - `photo` in `products.csv` points to a 360px square WebP in `public/img/shelf`, cropped from Art of Fresh's product shoot with all photo metadata removed. The build stops if the file is missing.

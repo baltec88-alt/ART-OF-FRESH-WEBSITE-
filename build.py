@@ -41,8 +41,8 @@ def check_products(rows):
         price = re.sub(r"[₱,\s]", "", p["price"])
         if not price and not p["image"]:
             p["price"] = ""  # shown as "Ask for price"
-        elif not re.fullmatch(r"[0-9]+", price) or not 300 <= int(price) <= 100000:
-            say(f"price '{p['price']}' must be a whole peso amount from 300 to 100,000")
+        elif not re.fullmatch(r"[0-9]+", price) or not 50 <= int(price) <= 100000:
+            say(f"price '{p['price']}' must be a whole peso amount from 50 to 100,000")
         else:
             p["price"] = int(price)
         if p["mall_price"] and not (p["mall_price"].isdigit() and p["price"] and int(p["mall_price"]) > p["price"]):
