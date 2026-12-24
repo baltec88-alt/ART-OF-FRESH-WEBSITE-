@@ -14,6 +14,10 @@ Newest first. Dates are Philippine time. Each entry gives what changed, why and 
 - Added 194 items that are in stock but not on Shopee, from the 20 December inventory. They have no public price, so they show "Ask for price". Quantities stay out of this repository.
 - The shop's own mists are listed as AOF, matching their labels.
 
+**Mall prices and buyer photos**
+- `mall_price` shows a crossed-out mall price beside ours. Sources, same product and size: Rustan's (Chloé Signature 75ml, Clinique Happy 100ml, Coach for Men 100ml, Cool Water 125ml, Replica 100ml and 30ml) and Look At Me (Lanvin Éclat d'Arpège 100ml). Items without a confirmed match have none. The build rejects a mall price that isn't above ours.
+- Three reviews now carry the buyer's own photo from Shopee, cropped to the bottle, with usernames masked.
+
 **Answers for buyers**
 - Added cash on delivery (buyers are asked to check their area), why prices are below the mall, and testers and small sizes.
 

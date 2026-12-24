@@ -100,6 +100,9 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .shelf i{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-block:auto 0;padding:12px 0 14px;border-top:1px solid #35291a;font-style:normal}
 .shelf em{font-style:normal;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .shelf strong{font-size:18px}
+strong s{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--soft);white-space:nowrap}
+strong s small{font-size:inherit}
+.rows strong,.list strong{text-align:right}
 .out figure img{opacity:.45}.out strong{color:var(--soft)}
 .shelf strong,.list strong{font-weight:600;color:#eec47c;font-variant-numeric:lining-nums tabular-nums}
 
@@ -115,7 +118,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .list a:hover b{color:#eec47c}
 .list b{font:600 24px/1.15 Cormorant,Georgia,serif}
 .list span{grid-column:1;font-size:15px;color:#dcc9b0}
-.list strong{grid-column:2;grid-row:1}
+.list strong{grid-column:2;grid-row:1/3;align-self:center}
 
 /* Full list with search and filters */
 [hidden]{display:none!important}
@@ -157,6 +160,8 @@ button.btn{background:none;color:inherit;font:inherit;font-weight:600;cursor:poi
 blockquote{margin:0;display:flex;flex-direction:column;gap:14px;background:#fff6e2;border-radius:4px;padding:28px 26px}
 blockquote p{font:italic 500 25px/1.3 Cormorant,Georgia,serif}
 blockquote cite{margin-top:auto;font-style:normal;font-size:15px;font-weight:500}
+.reviews h2+p{margin-top:12px}
+blockquote img{width:calc(100% + 52px);max-width:none;margin:-28px -26px 6px;aspect-ratio:1;object-fit:cover;border-radius:4px 4px 0 0}
 .stars{letter-spacing:3px;font-size:18px}
 
 /* About and contact */
@@ -242,7 +247,7 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
  <div class="head"><h2>Featured perfumes</h2><p>A few favourites from <a href="#all">our full list</a>. Tap any bottle to open our Instagram chat. A message with its name is copied for you to paste in.</p></div>
  <div class="shelf"><h3>For her</h3><ul>{{HER}}</ul></div>
  <div class="shelf"><h3>For him</h3><ul>{{HIM}}</ul></div>
- <p class="note">Prices are from our Shopee shop as of {{DATE}} and can change. Message us to confirm price and stock.</p>
+ <p class="note">Mall prices are what Rustan’s or Look At Me listed online for the same size in November and December 2026. Our prices are from our Shopee shop as of {{DATE}} and can change. Message us to confirm price and stock.</p>
 </div></section>
 
 <section class="replica" id="replica"><div class="in">
@@ -290,13 +295,13 @@ footer small{font-size:14px;color:var(--soft);flex-basis:100%;max-width:90ch}
 </div></section>
 
 <section class="reviews" id="reviews"><div class="wrap">
- <h2>What our buyers say</h2>
+ <h2>What our buyers say</h2><p>Five-star Shopee reviews. The photos were taken by the buyers.</p>
  <div class="q">
+  <blockquote><img src="img/buyer-daisy.webp" alt="Buyer’s photo of a Marc Jacobs Daisy Eau So Intense bottle beside its box" width="523" height="523" loading="lazy"><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Package was secured and delivered to me after 1-2 days.”</p><cite>n*****a</cite></blockquote>
+  <blockquote><img src="img/buyer-iconic.webp" alt="Buyer’s photo of an Armaf Club de Nuit Iconic bottle in hand" width="337" height="319" loading="lazy"><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“The product was delivered in a very secure package. The quality of the item is top notch. It was shipped quickly. Thank you!”</p><cite>d*****n</cite></blockquote>
+  <blockquote><img src="img/buyer-armaf.webp" alt="Buyer’s photo of an old and a new Armaf bottle side by side" width="523" height="523" loading="lazy"><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“its authentic and legit compared sa mauubos kung bottle”</p><cite>m*****y</cite></blockquote>
   <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“First time buyer here in this store and the item I got is authentic! The packaging, bottle, scent and QR says it all!”</p><cite>k*****b</cite></blockquote>
   <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Got this for a deal price during sale. Seems authentic and legit, compared it with our old bottles here at home.”</p><cite>z*****h</cite></blockquote>
-  <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Legitttt. Tysomuch”</p><cite>r*****i</cite></blockquote>
-  <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Received the package after 1-2 days. Legit item. The scent is citrus with light vanilla, very refreshing. Price is very affordable. Overall, a good buy.”</p><cite>n*****a</cite></blockquote>
-  <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“The product was delivered in a very secure package. The quality of the item is top notch. It was shipped quickly. Thank you!”</p><cite>d*****n</cite></blockquote>
   <blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span><p>“Bilis ng shipping. Sobrang secured. Salamat po sa freebie, ang bango.”</p><cite>m*****0</cite></blockquote>
  </div>
 </div></section>

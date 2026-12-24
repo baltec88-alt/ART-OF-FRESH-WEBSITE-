@@ -45,6 +45,8 @@ def check_products(rows):
             say(f"price '{p['price']}' must be a whole peso amount from 300 to 100,000")
         else:
             p["price"] = int(price)
+        if p["mall_price"] and not (p["mall_price"].isdigit() and p["price"] and int(p["mall_price"]) > p["price"]):
+            say("mall_price must be empty or a whole peso amount above our price")
         if p["image"]:
             if not re.fullmatch(r"[a-z0-9-]+", p["image"]):
                 say("image must be a file name in small letters, numbers and dashes, without .webp")
@@ -82,7 +84,7 @@ def check_settings(rows):
     return s
 
 
-products = check_products(read("products.csv", ["brand", "name", "size", "price", "status", "for", "type", "scent", "image", "description"]))
+products = check_products(read("products.csv", ["brand", "name", "size", "price", "mall_price", "status", "for", "type", "scent", "image", "description"]))
 settings = check_settings(read("settings.csv", ["setting", "value"]))
 # Rows with a picture become the photo cards. Replica rows with a description become the Replica list.
 featured = {g: [p for p in products if p["image"] and p["for"] == g] for g in ("her", "him")}
@@ -110,7 +112,10 @@ def link(p, inner, attrs=""):
 def price(p):
     if p["price"] == "" and p["status"] != "sold out":
         return "<strong class=ask>Ask for price</strong>"
-    return "<strong>Sold out</strong>" if p["status"] == "sold out" else f'<strong>₱{p["price"]:,}</strong>'
+    if p["status"] == "sold out":
+        return "<strong>Sold out</strong>"
+    mall = f' <s><small>Mall</small> ₱{int(p["mall_price"]):,}</s>' if p["mall_price"] else ""
+    return f'<strong>₱{p["price"]:,}{mall}</strong>'
 
 
 def card(p):
