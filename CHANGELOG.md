@@ -2,6 +2,11 @@
 
 Newest first. Dates are Philippine time. Each entry gives what changed, why and how.
 
+## 27 December 2026
+
+**Free delivery offer**
+- Free delivery on orders over ₱2,000 in Metro Manila, set by the owner. It shows under the first two buttons, in the delivery section and on every perfume page.
+
 ## 25 December 2026
 
 **Full list**
