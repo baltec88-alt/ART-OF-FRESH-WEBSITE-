@@ -2,6 +2,11 @@
 
 Newest first. Dates are Philippine time. Each entry gives what changed, why and how.
 
+## 28 December 2026
+
+**Delivery wording**
+- The delivery section now says "Otherwise, buyers pay for delivery", because buyers outside Metro Manila pay for delivery on every order. Changed in `template.html`.
+
 ## 27 December 2026
 
 **Free delivery offer**
